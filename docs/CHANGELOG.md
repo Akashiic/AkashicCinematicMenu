@@ -8,7 +8,7 @@ Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md
 - Paralaxe refeita em 3 planos (cenário, formandos, personagem); âncora do corte em X 82 %.
 - Paleta azul de beca, ouro e hibisco; bandeirinhas, hibiscos, flores douradas, cantoneiras e pétalas no lugar de estrela, guirlanda e neve. Botões no mesmo lugar.
 - Ferramentas: `tools/build_verao_layers.py`, `tools/build_verao_gui.py`. Detalhes: `docs/design/N13-verao/README.md`.
-- Status: núcleo e 11 suítes PASSOU; amostras pelo código real; **não rodou no jogo; aprovação visual do dono pendente.**
+- Status: núcleo e 11 suítes PASSOU; amostras pelo código real; sonda do transformer PASSOU na CI; **JAR compilado** (`37b21d69…`, 15.858.894 B); **não rodou no jogo; aprovação visual do dono pendente.**
 
 ## [0.7.0-alpha.10] — 2026-11-17 — novo endereço do servidor (candidata)
 - O botão **Jogar** conecta em `br2.xmxcloud.net:10542` (pedido do dono, 17/11/2026; antes porta `10511`). Mudança só em `core/ServerTarget.PORT`; o teste "exact direct server endpoint" passa a exigir a porta nova.
