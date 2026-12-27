@@ -26,6 +26,7 @@ Cada um confere âncoras **exatas** (contagem, descritor, nome SRG *ou* MCP); se
 
 | Transformer | Alvo | Ponto de inserção | Efeito |
 |---|---|---|---|
+| `EarlyWindowTransformer` | `net.minecraft.client.Minecraft` | logo antes de `ForgeHooksClient.createDisplay()` (1 âncora) | `WindowBranding.beforeWindow()` — título e ícone, sempre antes de a janela existir (OI-25) |
 | `EarlyWindowTransformer` | `net.minecraft.client.Minecraft` | logo após `OpenGlHelper.initializeTextures()` (1 âncora) | `EarlyWindowHooks.graphicsReady()` — primeiro quadro "Preparando o ambiente" |
 | `SplashTransformer` | `cpw.mods.fml.client.SplashProgress$3` (`run`) | antes do `mutex`, no lugar do único `Display.update()`, antes do 2º `clearGL` | `SplashHooks.frame / present / finish` — overlay "O Despertar" sem substituir o loop/mutex do Forge |
 | `LoadingThemeTransformer` | `AetherLoadingScreen`, `LoadingScreenRenderer`, `GuiDownloadTerrain` | depois do desenho do fundo de terra | só o **fundo** (`TransitionTheme`); progresso/dicas/rede intactos |

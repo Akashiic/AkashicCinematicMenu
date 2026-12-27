@@ -238,6 +238,11 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 
 * O dono recusa o ícone com o rosto da Hu Tao, pede um mais minimalista e escolhe o fantasminha de chapéu entre três opções. [DOC]
 
+### Fase 22 — 0.7.0-alpha.16: tela preta ao abrir (27/12/2026)
+
+* O dono relata tela preta com a alpha.15 e envia os logs; a *Client thread* para exatamente onde o mod trocava o ícone da janela. [LOG]
+* Título e ícone passam a ser entregues antes de a janela existir (OI-25). A trava não foi reproduzida fora do computador do dono. [DOC]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

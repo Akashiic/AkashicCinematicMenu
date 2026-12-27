@@ -1,0 +1,18 @@
+# Trechos do fml-client-latest.log do dono (alpha.15, 27/12/2026). Numero = linha original; caminhos pessoais removidos.
+5844: [02:14:12] [RFB-Main/INFO] [STDOUT/]: [br.com.redeakashic.cinematic.bootstrap.EarlyWindowTransformer:transform:25]: [AkashicCinematic] Graphics-ready hook installed after OpenGlHelper in func_71384_a
+7908: [02:14:19] [Client thread/INFO] [GLSM/]: Detected Intel drivers on Windows, disabling DSA.
+7909: [02:14:19] [Client thread/INFO] [BackendManager/]: Initialized backend: OpenGL (LWJGL3) (priority 50)
+7938: [02:14:19] [Client thread/INFO] [Angelica/]: OpenGL Vendor: Intel
+7939: [02:14:19] [Client thread/INFO] [Angelica/]: OpenGL Renderer: Intel(R) UHD Graphics
+7940: [02:14:19] [Client thread/INFO] [Angelica/]: OpenGL Version: 4.6.0 - Build 31.0.101.2145
+7941: [02:14:20] [Client thread/DEBUG] [Angelica/]: Created Angelica worker pool with 4 prestarted threads
+7942: [02:14:20] [Client thread/INFO] [ShaderDiskCache/]: Shader disk cache at <technic>\forbidden-series\angelica\shadercache
+7943: [02:14:20] [Client thread/INFO] [AngelicaShaders/]: Shader version hoisting: 10 feature(s) GLSL 430
+7944: [02:14:20] [Client thread/DEBUG] [mixin/]: Mixing shaders.startup.MixinAbstractTexture from mixins.angelica.early.j21.json into net.minecraft.client.renderer.texture.AbstractTexture
+7945: [02:14:20] [Client thread/DEBUG] [mixin/]: Mixing mcpatcherforge.base.MixinAbstractTexture from mixins.angelica.early.j21.json into net.minecraft.client.renderer.texture.AbstractTexture
+7951: [02:14:20] [Client thread/INFO] [AkashicLeveza/]: Gancho instalado em net.minecraft.client.renderer.texture.TextureUtil (1 metodo(s)).
+7961: [02:14:20] [Client thread/DEBUG] [mixin/]: Mixing angelica.glsm.MixinSplashProgressCaching from mixins.angelica.early.j21.json into cpw.mods.fml.client.SplashProgress
+7970: [02:14:20] [Client thread/DEBUG] [mixin/]: Renaming @Accessor method getFontColor()I to getFontColor$archaicfix_$md$0e783c$6 in mixins.archaicfix.early.json:client.core.AccessorSplashProgress from mod archaicfix
+7971: [02:14:20] [Client thread/DEBUG] [mixin/]: mixins.angelica.early.j21.json:angelica.glsm.MixinSplashProgressCaching from mod angelica->@Inject::angelica$enableCachingOnFinish(Lorg/spongepowered/asm/mixin/injection/callback/Callback
+7972: [02:14:20] [Client thread/DEBUG] [mixin/]: mixins.angelica.early.j21.json:angelica.glsm.MixinSplashProgressCaching from mod angelica->@Inject::angelica$enableCachingOnFinish(Lorg/spongepowered/asm/mixin/injection/callback/Callback
+7973: [02:16:22] [Angelica-Worker-Scheduler/DEBUG] [Angelica/]: Shutting down idle Angelica worker pool after 121 seconds

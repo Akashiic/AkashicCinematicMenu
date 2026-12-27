@@ -2,17 +2,20 @@ package br.com.redeakashic.cinematic.bootstrap;
 import java.io.IOException;
 import br.com.redeakashic.cinematic.core.WindowIdentity;
 import org.lwjgl.opengl.Display;
-/** Window title and icon, on the main thread. A failure keeps whatever the game had. */
+/**
+ * Window title and icon, handed over BEFORE the window exists, exactly like Minecraft does: LWJGL applies them while creating it.
+ * Never call Display.setIcon on an open window. Under lwjgl3ify the window belongs to another thread, which waits without
+ * handling messages; on Windows SDL_SetWindowIcon then never returns (0.7.0-alpha.13 to alpha.15 froze on a black screen).
+ */
 public final class WindowBranding {
-    private static boolean failed,iconDone;
     private WindowBranding(){}
-    /** Safe to repeat: the icon is sent once and the title only when something else replaced it. */
-    public static void apply(){
-        if(failed||Boolean.getBoolean("akashic.cinematic.disabled"))return;
+    /** Called by Minecraft.startGame right before Forge creates the window, after the vanilla title and icon. */
+    public static void beforeWindow(){
+        if(Boolean.getBoolean("akashic.cinematic.disabled"))return;
         try{
-            if(!Display.isCreated())return;
-            if(!WindowIdentity.TITLE.equals(Display.getTitle()))Display.setTitle(WindowIdentity.TITLE);
-            if(!iconDone){iconDone=true;Display.setIcon(WindowIdentity.icons());System.out.println("[AkashicCinematic] Window title and icon applied");}
-        }catch(IOException|RuntimeException|LinkageError ex){failed=true;System.err.println("[AkashicCinematic] Window title/icon unavailable; keeping the original: "+ex);}
+            if(Display.isCreated()){System.err.println("[AkashicCinematic] Window already open; keeping its title and icon");return;}
+            Display.setTitle(WindowIdentity.TITLE);Display.setIcon(WindowIdentity.icons());
+            System.out.println("[AkashicCinematic] Window title and icon ready before the window opens");
+        }catch(IOException|RuntimeException|LinkageError ex){System.err.println("[AkashicCinematic] Window title/icon unavailable; keeping the original: "+ex);}
     }
 }

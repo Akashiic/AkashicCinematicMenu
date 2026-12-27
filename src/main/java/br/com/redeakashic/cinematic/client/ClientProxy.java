@@ -1,7 +1,6 @@
 package br.com.redeakashic.cinematic.client;
 
 import br.com.redeakashic.cinematic.CommonProxy;
-import br.com.redeakashic.cinematic.bootstrap.WindowBranding;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -17,7 +16,6 @@ public final class ClientProxy extends CommonProxy {
         try {
             MenuConfig config = MenuConfig.read(event.getSuggestedConfigurationFile());
             if (!config.enabled) { return; }
-            WindowBranding.apply();
             MixerLink.install(event.getModLog());
             UiAudio.configure(config);
             SecondaryScreenTheme.configure(config.themeSecondaryScreens);
