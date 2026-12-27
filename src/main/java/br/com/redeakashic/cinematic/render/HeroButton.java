@@ -1,7 +1,7 @@
 package br.com.redeakashic.cinematic.render;
 import br.com.redeakashic.cinematic.core.HeroButtonState;
 import org.lwjgl.opengl.GL11;
-/** Bounded Christmas-red/gold material, independent of the unchanged button hitbox. */
+/** Bounded hibiscus-red/gold material, independent of the unchanged button hitbox. */
 public final class HeroButton {
     private HeroButton(){}
     private static void color(int rgb,double a){GL11.glColor4d((rgb>>16&255)/255.0,(rgb>>8&255)/255.0,(rgb&255)/255.0,a);}

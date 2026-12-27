@@ -16,7 +16,7 @@ public final class CeremonialGraphicsProbe {
         for(int y=0;y<h;y++)for(int x=0;x<w;x++){int i=((h-y-1)*w+x)*4;im.setRGB(x,y,((a[i]&255)<<16)|((a[i+1]&255)<<8)|(a[i+2]&255));}ImageIO.write(im,"png",new File(dir,name+".png"));}
     private static String state(){return GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE)+":"+GL11.glGetInteger(GL11.GL_MATRIX_MODE)+":"+GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM)+":"+GL11.glIsEnabled(GL11.GL_DEPTH_TEST)+":"+GL11.glIsEnabled(GL11.GL_BLEND)+":"+GL11.glGetInteger(GL11.GL_PROJECTION_STACK_DEPTH)+":"+GL11.glGetInteger(GL11.GL_MODELVIEW_STACK_DEPTH);}
     @SuppressWarnings("try") private static void menu(NativeVisuals v,int w,int h,double age,double x,double y,double hover,double press,boolean motion){try(RawScope scope=new RawScope(w,h)){
-        v.transform(w,h);v.playPressAge=press;v.menu(age,x,y,1,new double[]{hover,0,0,0},motion,false);
+        v.transform(w,h);v.playPressAge=press;v.menu(age,x,y,1,new double[]{hover,0,0,0,0,0},motion,false);
     }}
     @SuppressWarnings("try") public static void main(String[] args)throws Exception{
         File out=new File(args[0]);out.mkdirs();check((Pbuffer.getCapabilities()&Pbuffer.PBUFFER_SUPPORTED)!=0,"pbuffer available");Pbuffer p=new Pbuffer(2560,1440,new PixelFormat().withAlphaBits(8),null,null);p.makeCurrent();

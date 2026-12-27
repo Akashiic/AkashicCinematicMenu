@@ -216,6 +216,28 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 * O dono troca o destino do **Jogar** para `br2.xmxcloud.net:10542` (antes `:10511`, fixado desde a R04 de 20/09). [DOC]
 * Menções a `10511` em revisões, checkpoints e entradas antigas ficam como histórico.
 
+### Fase 17 — 0.7.0-alpha.11: Edição de Verão / Neon Genesis Zero (27/12/2026)
+
+* O dono envia uma nova arte (formatura à beira-mar, 1672×941) e pede o fundo novo com ornamentos e o título **Neon Genesis Zero** no lugar de **The End of Forbidden**. [DOC]
+* A Edição de Natal sai do menu; a arte e as ferramentas dela ficam no repositório como histórico.
+
+### Fase 18 — 0.7.0-alpha.12: Verão v2, cena animada (27/12/2026)
+
+* O dono envia `Akashic-Verao-v2.zip` (cena sem a personagem, personagem recortada, piscada e o rig em C++ da animação) e pede algo "mais evoluído e animado", com paralaxe e a escola em camada própria. [DOC]
+* O rig dele vira malha desenhada pelo mod em tempo real; o cenário é separado em cinco profundidades, mais duas da Hu Tao (mechas e corpo). Os vídeos do pacote serviram só de referência.
+
+### Fase 19 — 0.7.0-alpha.13: janela NGZERO (27/12/2026)
+
+* O dono pede o título "NGZERO 26.?.?" e um ícone da Hu Tao na janela do jogo, no lugar de "Minecraft 1.7.10". [DOC]
+
+### Fase 20 — 0.7.0-alpha.14: BGM NGZERO (27/12/2026)
+
+* O dono envia a BGM nova (MP3, 146,5 s) e pede a troca. Convertida para Ogg/Vorbis (`99440d2d…`) e conferida no decodificador do jogo. [DOC]
+
+### Fase 21 — 0.7.0-alpha.15: ícone minimalista (27/12/2026)
+
+* O dono recusa o ícone com o rosto da Hu Tao, pede um mais minimalista e escolhe o fantasminha de chapéu entre três opções. [DOC]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

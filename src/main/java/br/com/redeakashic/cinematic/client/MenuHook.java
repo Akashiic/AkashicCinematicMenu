@@ -1,5 +1,6 @@
 package br.com.redeakashic.cinematic.client;
 
+import br.com.redeakashic.cinematic.bootstrap.WindowBranding;
 import br.com.redeakashic.cinematic.core.ScreenPolicy;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -29,6 +30,7 @@ public final class MenuHook {
                 return;
             }
             event.gui = new CinematicMenu(original, this, config);
+            WindowBranding.apply();
             log.info("Cinematic replacing exact menu class: " + original.getClass().getName());
         } catch (RuntimeException ex) { event.gui = original; failWithoutReplacement(ex); }
         catch (LinkageError ex) { event.gui = original; failWithoutReplacement(ex); }

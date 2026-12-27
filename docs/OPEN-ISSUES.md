@@ -24,6 +24,8 @@ Formato: **ID · gravidade · estado**. "Evidência" aponta para o que prova o i
 | OI-18 | Texturas maiores na N12 (fundo 2000×1116; planos 2080×1196) — custo do 1º quadro do menu | Baixa | Aberto — medir no pack |
 | OI-21 | 0.7.0-alpha.8: Multijogador, Discord e tema das telas de multijogador nunca rodaram no jogo | Média | Aberto — testar em cópia isolada |
 | OI-22 | 0.7.0-alpha.9: listas com o tema (ganchos na `GuiSlot`) nunca vistas no jogo | Média | Aberto — testar em cópia isolada, com e sem Angelica |
+| OI-23 | 0.7.0-alpha.11: Edição de Verão (arte, ornamentos e título novos) nunca vista no jogo | Média | Aberto — testar em cópia isolada + aprovação visual do dono |
+| OI-24 | 0.7.0-alpha.12: cena animada (7 camadas em malha, ~5,9 mil células por quadro) sem medida de FPS no jogo nem com o Angelica | Média | Aberto — medir em cópia isolada; `animatedScene=false` ou F7 desligam |
 | OI-19 | Perfis antigos `native/{classic,compact,hd,wide}` e `serif.png`/`body.png` não são carregados, mas vão no JAR | Info | Registrado — remoção só com o dono |
 | OI-20 | 0.7.0-alpha.5/.7: BGM/SFX no AkashicMixer nunca rodaram no jogo | Média | Aberto — teste em cópia isolada + aceite sonoro do dono |
 
@@ -49,6 +51,7 @@ Pendentes: paleta/enquadramento (N07), SFX cerimoniais, CTA carmesim, parallax (
 
 ### OI-07 — Música de terceiros (mantida)
 * A faixa é *Fluxxwave (Slowed + Reverb)*; o registro antigo do projeto pedia não baixar/ripar nem substituir. **Decisão do dono em 24/10/2026: a faixa fica** no repositório (`src/main/resources/assets/akashiccinematic/sounds/bgm/menu.ogg`, SHA-256 `6e91e747…`) e nos JARs oficiais ≥ 0.5.2, porque **outro contribuinte obteve a permissão**.
+* A faixa atual (0.7.0-alpha.14, `99440d2d…`) foi enviada pelo dono em 27/12/2026; autoria e licença não informadas.
 * Pendente (documentação, não bloqueia): registrar em `docs/` **quem** obteve a permissão, **de quem**, o **escopo** (redistribuição pública? licença?) e anexar a prova. Este repositório é público: se o escopo da permissão não cobrir redistribuição pública, o dono deve ajustar.
 * Observação histórica: durante a montagem deste repositório a faixa foi inicialmente excluída e os Releases foram publicados `-nobgm`; isso foi revertido por esta decisão.
 * Não verificado: JAR 0.5.2+ **sem** a faixa em runtime.

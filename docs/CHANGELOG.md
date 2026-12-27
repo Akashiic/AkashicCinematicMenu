@@ -3,6 +3,41 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.15] — 2026-12-27 — *Ícone minimalista* (candidata)
+- O dono não gostou do ícone com o rosto da Hu Tao (alpha.13) e pediu um mais minimalista. Entre três desenhos, escolheu o **fantasminha de chapéu**, em cores chapadas.
+- Fonte vetorial em `docs/design/icone-janela/fantasma.svg`; `tools/build_window_icon.py` gera os 9 tamanhos. Nenhuma mudança de código.
+- JAR (CI): 19.880.695 bytes, SHA-256 `6142336a98a1633317bf3296d3706643c35e14d2eab0949a7320f42bfa024a0a`.
+- Status: teste do ícone e janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO.**
+
+## [0.7.0-alpha.14] — 2026-12-27 — *BGM NGZERO* (candidata)
+- **BGM do menu trocada** pela faixa enviada pelo dono (146,34 s, `99440d2d…`), convertida de MP3 para Ogg/Vorbis. O volume medido (-12,3 LUFS) é praticamente o da anterior (-12,5). O silêncio de 0,1 s de cada ponta saiu, para a repetição emendar melhor.
+- Nenhuma mudança de código: entrada, saída, repetição e controle de volume são os mesmos.
+- JAR (CI): 20.071.521 bytes, SHA-256 `43d8d1186f8118116037c124e2c6b105be6a1069050c575637b1b49fd7f3f625`.
+- Status: arquivo lido inteiro pelo decodificador do jogo (JOrbis) PASSOU; **não tocou no jogo; aprovação sonora do dono pendente.**
+
+## [0.7.0-alpha.13] — 2026-12-27 — *Janela NGZERO* (candidata)
+- Pedido do dono: a janela do jogo passa de "Minecraft 1.7.10" para **"NGZERO 26.?.?"** (texto literal), com ícone da **Hu Tao** em 9 tamanhos (16 a 256 px), feito da arte dele (`tools/build_window_icon.py`).
+- Aplicado logo depois que a janela é criada e conferido ao abrir o menu, caso outro mod troque o título. Se falhar, fica o original. `-Dakashic.cinematic.disabled=true` desliga.
+- JAR (CI): 20.801.875 bytes, SHA-256 `452219ea6abb32d2c37173719a8cdcc877b2e9d94e54c7bc31693411872867b7`.
+- Status: núcleo e 13 suítes PASSOU; janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO; aprovação visual do dono pendente.**
+
+## [0.7.0-alpha.12] — 2026-12-27 — N14 *Verão v2: cena animada* (candidata)
+- Pedido do dono: usar os assets dele (`Akashic-Verao-v2.zip`) para um fundo animado, com paralaxe melhor e **a escola atrás da Hu Tao em camada própria**.
+- Paralaxe em **7 camadas** (antes 3): céu e mar, escola, formandos com os capelos, portão com o jardim, árvore, mechas e Hu Tao. O que cada uma escondia foi reconstruído. Aproximação fixa de 2 %, para a margem nunca aparecer.
+- **Hu Tao animada pelo próprio jogo** (malha, sem vídeo): respiração, leque, giro do rosto, vento no cabelo e na manga, piscada, brilho dos olhos e dos óculos e gotas de suor, portados do rig em C++ do dono, em ciclo de 10 s.
+- Cenário vivo: capelos sobem e giram, a turma pula, palmeiras, faixas, flores e folhas balançam, nuvens derivam, o lampião pulsa.
+- Opção nova `motion.animatedScene` (padrão ligada). F7 / movimento reduzido e falha de textura continuam na arte parada.
+- Ferramentas: `tools/segment_verao_v2.py`, `tools/build_verao_v2_layers.py`, `tools/verao_cels.cpp`. Teste novo: `SceneTests`. Detalhes: `docs/design/N14-verao-v2/README.md`.
+- JAR (CI): 20.584.991 bytes, SHA-256 `b0c4f85af51d8436e62aa350b038dc6c6cda94b44506a61f5f38257812202f2f`.
+- Status: núcleo e 12 suítes PASSOU; amostras pelo código real; sonda gráfica em OpenGL real por software (Mesa) PASSOU; **não rodou no jogo; aprovação visual do dono pendente.**
+
+## [0.7.0-alpha.11] — 2026-12-27 — N13 *Edição de Verão / Neon Genesis Zero* (candidata)
+- Pedido do dono: nova arte de fundo com ornamentos, e **Neon Genesis Zero** no lugar de **The End of Forbidden** (menu, loading, transição, telas secundárias e nome do servidor do Jogar). "FORBIDDEN SERIES / 1.7.10" vira **FORBIDDEN SERIES / VERSÃO DESCONHECIDA** no menu e no loading, e "FORGE 1.7.10" sai do loading (pedido do dono: sem "1.7.10").
+- Paralaxe refeita em 3 planos (cenário, formandos, personagem); âncora do corte em X 82 %.
+- Paleta azul de beca, ouro e hibisco; bandeirinhas, hibiscos, flores douradas, cantoneiras e pétalas no lugar de estrela, guirlanda e neve. Botões no mesmo lugar.
+- Ferramentas: `tools/build_verao_layers.py`, `tools/build_verao_gui.py`. Detalhes: `docs/design/N13-verao/README.md`.
+- Status: núcleo e 11 suítes PASSOU; amostras pelo código real; sonda do transformer PASSOU na CI; **JAR compilado** (`37b21d69…`, 15.858.894 B); **não rodou no jogo; aprovação visual do dono pendente.**
+
 ## [0.7.0-alpha.10] — 2026-11-17 — novo endereço do servidor (candidata)
 - O botão **Jogar** conecta em `br2.xmxcloud.net:10542` (pedido do dono, 17/11/2026; antes porta `10511`). Mudança só em `core/ServerTarget.PORT`; o teste "exact direct server endpoint" passa a exigir a porta nova.
 - A tela "Conectando" já mostra o endereço real desde a alpha.8, então passa a exibir o novo sozinha.

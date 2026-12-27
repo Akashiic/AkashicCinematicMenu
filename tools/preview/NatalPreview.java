@@ -14,6 +14,7 @@ public final class NatalPreview {
     private static File out;
     public static void main(String[] args) throws Exception {
         out=new File(args[0]);out.mkdirs();
+        if(args.length>3){film(Integer.parseInt(args[1]),Integer.parseInt(args[2]),Integer.parseInt(args[3]));return;}
         LoadState mods=new LoadState("Carregando mods","Inicializando o Thaumcraft","FORGE / Pré-inicialização",142,318);
         LoadState unknown=LoadState.unknown();
         int[][] sizes={{1920,1080},{1366,768},{2560,1080},{1280,800},{1024,768},{854,480}};
@@ -33,6 +34,14 @@ public final class NatalPreview {
         listMock(1920,1080,"TEXTURAS",true,"simulacao-texturas-1920x1080");
         listMock(1366,768,"IDIOMA",false,"simulacao-idioma-1366x768");
         System.out.println("PREVIEW_WRITTEN "+out.getAbsolutePath());
+    }
+    /** Quadros first..last-1 (30 por segundo) do menu com o mouse passeando: um ciclo de 10 s tem 300. Menu unico, como no jogo. */
+    private static void film(int first,int last,int height)throws Exception{
+        int w=height*16/9,h=height;NativeVisuals v=new NativeVisuals("responsive");
+        try{
+            v.transform(w,h);double[] hl={1,0,0,0,0,0};
+            for(int i=first;i<last;i++){double t=i/30.0,a=t*2*Math.PI/10;GL11.surface(w,h);v.menu(t,Math.sin(a),.8*Math.sin(2*a+.6),1,hl,true,true);save(w,h,String.format("film-%03d",i));}
+        }finally{v.close();}
     }
     private static void menu(int w,int h,double px,double py,double[] hl,boolean motion,String name)throws Exception{menuFrame(w,h,px,py,4.2,hl,motion,name);}
     private static void menuFrame(int w,int h,double px,double py,double age,double[] hl,boolean motion,String name)throws Exception{
