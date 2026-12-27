@@ -4,7 +4,7 @@ Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver 
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
 ## [0.7.0-alpha.11] — 2026-12-27 — N13 *Edição de Verão / Neon Genesis Zero* (candidata)
-- Pedido do dono: nova arte de fundo com ornamentos, e **Neon Genesis Zero** no lugar de **The End of Forbidden** (menu, loading, transição, telas secundárias e nome do servidor do Jogar). "FORBIDDEN SERIES / 1.7.10" fica e, no rodapé do menu, ganha **VERSÃO DESCONHECIDA** ao lado (pedido do dono; em janelas menores, na linha de baixo).
+- Pedido do dono: nova arte de fundo com ornamentos, e **Neon Genesis Zero** no lugar de **The End of Forbidden** (menu, loading, transição, telas secundárias e nome do servidor do Jogar). "FORBIDDEN SERIES / 1.7.10" vira **FORBIDDEN SERIES / VERSÃO DESCONHECIDA** no menu e no loading, e "FORGE 1.7.10" sai do loading (pedido do dono: sem "1.7.10").
 - Paralaxe refeita em 3 planos (cenário, formandos, personagem); âncora do corte em X 82 %.
 - Paleta azul de beca, ouro e hibisco; bandeirinhas, hibiscos, flores douradas, cantoneiras e pétalas no lugar de estrela, guirlanda e neve. Botões no mesmo lugar.
 - Ferramentas: `tools/build_verao_layers.py`, `tools/build_verao_gui.py`. Detalhes: `docs/design/N13-verao/README.md`.

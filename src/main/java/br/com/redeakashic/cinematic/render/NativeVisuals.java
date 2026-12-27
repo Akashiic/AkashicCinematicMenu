@@ -117,7 +117,7 @@ public final class NativeVisuals implements AutoCloseable {
         }
         discord(layout.pixels.buttonX(),layout.pixels.discordY(),layout.pixels.buttonWidth(),layout.pixels.discordHeight(),s,Math.max(0,Math.min(1,highlights[PixelLayout.DISCORD])),visibility);
         text("REDE AKASHIC",p*.10,h*.877,10*s,p*.80,false,2*s,GOLD,1);
-        String series="FORBIDDEN SERIES  /  1.7.10",version="VERSÃO DESCONHECIDA",footer=series+"  /  "+version;
+        String series="FORBIDDEN SERIES",version="VERSÃO DESCONHECIDA",footer=series+"  /  "+version;
         // Uma linha quando cabe inteira; em janelas menores a versao desce para a linha de baixo, sem reticencias.
         if(type.width(footer,false,8*s,1*s)<=p*.80)text(footer,p*.10,h*.919,8*s,p*.80,false,1*s,MUTED,1);
         else{text(series,p*.10,h*.904,8*s,p*.80,false,1*s,MUTED,1);text(version,p*.10,h*.9255,8*s,p*.80,false,1*s,MUTED,1);}
@@ -156,7 +156,7 @@ public final class NativeVisuals implements AutoCloseable {
         bunting(w*.30,w*.60,h*.03,30*s,13,s,elapsed,animate,a);hibiscus(w*.30,h*.03+2*s,13*s,.35,a);hibiscus(w*.60,h*.03+2*s,13*s,2.4,a);
         blossom(w*.063,h*.076+2*s,9*s,GOLD,a,.6);
         text("REDE AKASHIC",w*.084,h*.058,12*s,w*.35,false,3*s,IVORY,a);
-        text("FORBIDDEN SERIES / 1.7.10",w*.084,h*.085,8*s,w*.35,false,1.3*s,MUTED,a);
+        text("FORBIDDEN SERIES / VERSÃO DESCONHECIDA",w*.084,h*.085,8*s,w*.35,false,1.3*s,MUTED,a);
         double hero=w*.30;blossom(hero,h*.212,13*s,GOLD,a,animate?.8+.2*Math.sin(elapsed*1.1):.9);
         center("NEON GENESIS",hero,h*.262,34*s,w*.48,true,5*s,GOLD,a);
         center("ZERO",hero,h*.316,108*s,w*.53,true,14*s,IVORY,a);
@@ -179,7 +179,7 @@ public final class NativeVisuals implements AutoCloseable {
         text("Progresso da etapa ativa / Forge",x,y+ch+12*s,9*s,cw*.8,false,.3*s,MUTED,.85*a);
         text(String.format(java.util.Locale.ROOT,"%02d:%02d",(int)elapsed/60,(int)elapsed%60),x+cw-62*s,y+ch+12*s,9*s,62*s,false,0,MUTED,a);
         text("BOAS FÉRIAS",w*.05,h*.918,9*s,w*.3,false,2*s,GOLD,a);
-        text("EDIÇÃO DE VERÃO  ·  REDE AKASHIC  ·  FORGE 1.7.10",w*.05,h*.944,8*s,w*.35,false,1.2*s,MUTED,.85*a);
+        text("EDIÇÃO DE VERÃO  ·  REDE AKASHIC",w*.05,h*.944,8*s,w*.35,false,1.2*s,MUTED,.85*a);
     }
     /** Fundo das telas de transicao (TransitionTheme); fica aqui para ser renderizavel fora do jogo. */
     public static void transition(BackdropRenderer backdrop,UiTypography text,int w,int h){
