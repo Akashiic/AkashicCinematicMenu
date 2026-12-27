@@ -25,7 +25,7 @@ Pedido do dono (27/12/2026): trocar o fundo do menu pela nova arte, com os ornam
 | Loading | O sol já nasceu: um novo capítulo vai começar. / PREPARANDO O NOVO CAPÍTULO / O dia está clareando. |
 | Transição e conexão | A TRAVESSIA DE VERÃO |
 
-Mantido: **FORBIDDEN SERIES / 1.7.10** (nome da série do modpack; o pedido citou só o título). No loading, a frase sobre a arte saiu porque a camiseta já traz texto ali, e "FORGE 1.7.10" foi para o rodapé esquerdo.
+Mantido: **FORBIDDEN SERIES / 1.7.10** (nome da série do modpack; o pedido citou só o título). No rodapé do menu o dono pediu **VERSÃO DESCONHECIDA** ao lado. No loading, a frase sobre a arte saiu porque a camiseta já traz texto ali, e "FORGE 1.7.10" foi para o rodapé esquerdo.
 
 ## Regenerar
 ```bash

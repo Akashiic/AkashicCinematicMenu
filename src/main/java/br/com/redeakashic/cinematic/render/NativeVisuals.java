@@ -117,7 +117,10 @@ public final class NativeVisuals implements AutoCloseable {
         }
         discord(layout.pixels.buttonX(),layout.pixels.discordY(),layout.pixels.buttonWidth(),layout.pixels.discordHeight(),s,Math.max(0,Math.min(1,highlights[PixelLayout.DISCORD])),visibility);
         text("REDE AKASHIC",p*.10,h*.877,10*s,p*.80,false,2*s,GOLD,1);
-        text("FORBIDDEN SERIES  /  1.7.10",p*.10,h*.919,8*s,p*.80,false,1*s,MUTED,1);
+        String series="FORBIDDEN SERIES  /  1.7.10",version="VERSÃO DESCONHECIDA",footer=series+"  /  "+version;
+        // Uma linha quando cabe inteira; em janelas menores a versao desce para a linha de baixo, sem reticencias.
+        if(type.width(footer,false,8*s,1*s)<=p*.80)text(footer,p*.10,h*.919,8*s,p*.80,false,1*s,MUTED,1);
+        else{text(series,p*.10,h*.904,8*s,p*.80,false,1*s,MUTED,1);text(version,p*.10,h*.9255,8*s,p*.80,false,1*s,MUTED,1);}
         blossom(p*.10+5*s,h*.947+5*s,5*s,PINK,1,0);
         text("EDIÇÃO DE VERÃO 2027",p*.10+16*s,h*.947,8*s,p*.74,false,1*s,MUTED,.85);
         // A frase fica no patio, entre o painel e a personagem: a direita a camiseta da arte ja traz texto.
