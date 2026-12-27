@@ -5,7 +5,7 @@
     "version": "0.7.0-alpha.16",
     "jar_sha256": "59e95be468938a8fb2ed90f674b49a1da5f9357e83fd4e0c1688fa7f253a81d1"
   },
-  "status": "IMPLEMENTED__CORE_TESTED__NOT_RUN_IN_GAME",
+  "status": "IMPLEMENTED__CORE_TESTED__CI_BUILT__NOT_RUN_IN_GAME",
   "requested_by": "dono, 27/12/2026 (queda de FPS do loading para o menu)",
   "gates": [
     {
@@ -28,7 +28,8 @@
     },
     {
       "gate": "compilacao completa / sondas dos transformers",
-      "result": "PENDENTE"
+      "result": "PASSOU",
+      "evidence": "https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52111532744"
     },
     {
       "gate": "FPS no modpack (Windows, Angelica)",
@@ -39,5 +40,8 @@
       "result": "PENDENTE"
     }
   ],
-  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)",
+  "jar_sha256": "331120e1aae07e7d523547cf2dda789bc925f08ee1957029b5fadc39b1182698",
+  "jar_bytes": 19893102,
+  "jar_note": "build-jar https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52111532744 (commit a7cf4a4; SHA-256 e tamanho lidos do registro do artifact no GitHub)"
 }

@@ -8,7 +8,7 @@ Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md
 - **Travada na passagem:** as imagens do menu eram lidas no primeiro quadro. Agora são carregadas no fim do loading, como etapa real ("Menu principal"), e ficam guardadas entre as telas; ao entrar em um mundo são liberadas.
 - **Limite de 30 FPS:** o Minecraft e o Angelica seguram qualquer tela fora de um mundo em 30 FPS. Nas telas do mod vale agora o limite do jogador, até a taxa do monitor (60 se desconhecida). Nenhuma opção é alterada.
 - **Menos trabalho por quadro:** 524 chamadas de desenho por quadro viraram 43 no menu, e cerca de 570 viraram 18 no loading. A imagem é idêntica (48 prévias, 0 pixels diferentes).
-- JAR (CI): JAR_LINE
+- JAR (CI): 19.893.102 bytes, SHA-256 `331120e1aae07e7d523547cf2dda789bc925f08ee1957029b5fadc39b1182698`.
 - Status: medições no Linux em `evidence/fps-menu/medicoes.log`; **FPS no jogo (Windows, Angelica) NÃO EXECUTADO.**
 
 ## [0.7.0-alpha.16] — 2026-12-27 — *Correção da tela preta* (candidata)
