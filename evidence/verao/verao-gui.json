@@ -1,0 +1,10 @@
+{
+  "list_surface.png": {
+    "source_sha256": "a8c791569e18c001f6f1a41d869fda4e2d46e9aa81a3b16bdf6bc56e8d1adf20",
+    "sha256": "44cd611e2a3cd56be977d5da4d5d3d828392e4afb9827635c4dde85f1ccee3f2"
+  },
+  "widgets_forbidden.png": {
+    "source_sha256": "359b304b06b00530b8f823fd49947b1a071240dfdeb9afebc6d5850e40eaa96e",
+    "sha256": "78562d88849511b084ae32f6c99404e9021954fcaf896f105e2ed4ad2aa5269a"
+  }
+}

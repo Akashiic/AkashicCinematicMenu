@@ -5,7 +5,7 @@ Menu principal e tela de abertura **cinematográficos e nativos** (Java + LWJGL 
 | | |
 |---|---|
 | Último estado | **0.7.0-alpha.4** (21/09/2026) — último JAR, testado no pack completo; **aprovação visual do dono pendente** |
-| Em andamento | **0.7.0-alpha.10** (17/11/2026) — alpha.9 com o botão **Jogar** apontando para `br2.xmxcloud.net:10542`; JAR como artifact do `build-jar`; sem teste no jogo. A alpha.7 (`bc7fdbee…`) é a última com relato do dono de que funcionou |
+| Em andamento | **0.7.0-alpha.11** (27/12/2026) — Edição de Verão / **Neon Genesis Zero**; sem teste no jogo. Base: 0.7.0-alpha.10 (17/11/2026), alpha.9 com o botão **Jogar** apontando para `br2.xmxcloud.net:10542`; JAR como artifact do `build-jar`; sem teste no jogo. A alpha.7 (`bc7fdbee…`) é a última com relato do dono de que funcionou |
 | Modid / pacote | `akashiccinematicmenu` / `br.com.redeakashic.cinematic` |
 | Tipo | FMLCorePlugin (coremod ASM, *fail-open*) + mod |
 | Ambiente-alvo | Angelica 2.2.18, Reese Sodium, RTG, Technic |

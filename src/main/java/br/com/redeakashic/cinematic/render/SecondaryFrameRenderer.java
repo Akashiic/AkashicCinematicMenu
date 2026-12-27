@@ -14,12 +14,14 @@ public final class SecondaryFrameRenderer implements AutoCloseable {
         backdrop.glass(x,y,pw,ph,.72);
         NativeVisuals.rect(x,y,pw,ph,NativeVisuals.INK,.71);
         NativeVisuals.outline(x,y,pw,ph,NativeVisuals.GOLD,.30);
-        NativeVisuals.garland(x+pw*.55,x+pw-14*unit,y,18*unit,8,unit,0,false,.9);
+        NativeVisuals.corners(x,y,pw,ph,unit,false,.9);
+        NativeVisuals.bunting(x+pw*.55,x+pw-2*unit,y,14*unit,13,unit,0,false,.95);
+        NativeVisuals.hibiscus(x+pw*.55,y,11*unit,.35,1);NativeVisuals.hibiscus(x+pw-2*unit,y+2*unit,13*unit,2.4,1);
         type.draw("REDE AKASHIC",x+18*unit,y+16*unit,10*unit,pw*.36,false,2*unit,NativeVisuals.GOLD,.92);
         type.draw(section==null?"":section,x+18*unit,y+35*unit,17*unit,pw*.55,true,.8*unit,NativeVisuals.IVORY,.96);
-        type.draw("THE END OF FORBIDDEN  ·  EDIÇÃO DE NATAL",x+18*unit,y+ph-28*unit,8*unit,pw*.45,false,1.2*unit,NativeVisuals.MUTED,.80);
+        type.draw("NEON GENESIS ZERO  ·  EDIÇÃO DE VERÃO",x+18*unit,y+ph-28*unit,8*unit,pw*.45,false,1.2*unit,NativeVisuals.MUTED,.80);
         NativeVisuals.rect(x+18*unit,y+58*unit,pw-36*unit,1,NativeVisuals.GOLD,.22);
-        NativeVisuals.star(x+21*unit,y+58*unit,3.5*unit,NativeVisuals.RED,.9,0);
+        NativeVisuals.blossom(x+22*unit,y+58*unit,5*unit,NativeVisuals.GOLD,1,0);
         draws++;
     }
     /** Repaints the frame (backdrop, panel, header) only inside a framebuffer rectangle, using the scissor test. */

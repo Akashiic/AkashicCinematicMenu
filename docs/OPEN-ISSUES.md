@@ -24,6 +24,7 @@ Formato: **ID · gravidade · estado**. "Evidência" aponta para o que prova o i
 | OI-18 | Texturas maiores na N12 (fundo 2000×1116; planos 2080×1196) — custo do 1º quadro do menu | Baixa | Aberto — medir no pack |
 | OI-21 | 0.7.0-alpha.8: Multijogador, Discord e tema das telas de multijogador nunca rodaram no jogo | Média | Aberto — testar em cópia isolada |
 | OI-22 | 0.7.0-alpha.9: listas com o tema (ganchos na `GuiSlot`) nunca vistas no jogo | Média | Aberto — testar em cópia isolada, com e sem Angelica |
+| OI-23 | 0.7.0-alpha.11: Edição de Verão (arte, ornamentos e título novos) nunca vista no jogo | Média | Aberto — testar em cópia isolada + aprovação visual do dono |
 | OI-19 | Perfis antigos `native/{classic,compact,hd,wide}` e `serif.png`/`body.png` não são carregados, mas vão no JAR | Info | Registrado — remoção só com o dono |
 | OI-20 | 0.7.0-alpha.5/.7: BGM/SFX no AkashicMixer nunca rodaram no jogo | Média | Aberto — teste em cópia isolada + aceite sonoro do dono |
 

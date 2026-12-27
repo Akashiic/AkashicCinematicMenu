@@ -1,0 +1,82 @@
+{
+  "source": "docs/design/N13-verao/source/verao-source.png",
+  "source_sha256": "0a4b4487eb3ff249d24c6edcaec19f61a1d9579a1b679950ae8f0f66aa93844e",
+  "source_size": [
+    1672,
+    941
+  ],
+  "scaled_to": [
+    2000,
+    1126
+  ],
+  "author": "dono do projeto (arquivo \"Imagem do ChatGPT\", enviado em 27/12/2026)",
+  "mask_model": "birefnet-general-lite (rembg)",
+  "masks": {
+    "full.png": "89cc2e9fc4ec74f3f16485a8cf964c37d34c8c5f7d870aefeadafe10a6e636c5",
+    "graduates-crop.png": "cb0123bfb4715fe8c98389c1ccd47fe7d3b479506ef85af0a8995e5c35342de3",
+    "hero-crop.png": "226ee76d22fc1c08a274b8786140b9d699e1fd0889d0002606fe2d7751104ec3"
+  },
+  "planes": [
+    "scene",
+    "graduates",
+    "hero"
+  ],
+  "pad": 40,
+  "max_offset_source_px": {
+    "x": [
+      1.5,
+      4.6,
+      13.3
+    ],
+    "y": [
+      0.75,
+      2.3,
+      6.6
+    ]
+  },
+  "neutral_mean_abs_rgb": [
+    0.4926087921847247,
+    0.49798845470692715,
+    0.5017277975133215
+  ],
+  "neutral_changed_pixels_gt8": 0.019780639431616343,
+  "files": {
+    "depth/graduates-blur.png": {
+      "bytes": 94713,
+      "sha256": "55917466087cda7aaf699d22943eb430e06501c3864d41ebf0e78a9ae5e30c50"
+    },
+    "depth/graduates.png": {
+      "bytes": 316218,
+      "sha256": "92381872a93ebc026da7e875df582951e20b2c3ee349cdefe716f9a9c3ab90c8"
+    },
+    "depth/hero-blur.png": {
+      "bytes": 298086,
+      "sha256": "4c700a11916660f1bcee7c633e0d41afc2f48e2f7e0ea978057e519f7abaa8ee"
+    },
+    "depth/hero.png": {
+      "bytes": 1706412,
+      "sha256": "e3f659f88cb469fb05226448c6f8e5a274af1b06a8541ca7e480e0928f1acb66"
+    },
+    "depth/layers.properties": {
+      "bytes": 119,
+      "sha256": "c57ef6bc659eb70008b46f9591543ad461ea7fcc97826cfb38d3fbf1c0fb3242"
+    },
+    "depth/scene-blur.jpg": {
+      "bytes": 63620,
+      "sha256": "e3bdfcb5d5e71b52d3e8ff3a26a2bb6f0e59d89229f0b7e3e4395248f2ac322d"
+    },
+    "depth/scene.jpg": {
+      "bytes": 850370,
+      "sha256": "ee9964fbfa4e528c8fa7e85272c140d55a0f2fdb8fd4728e31f77ac994d329e0"
+    },
+    "backdrop.jpg": {
+      "bytes": 1236057,
+      "sha256": "d48f4041ac011ac1dc4608049ddd19d8bbbf8eb3b998dfa1d9d31f49131e3b9a"
+    },
+    "backdrop-blur.jpg": {
+      "bytes": 74773,
+      "sha256": "14aaf5c366bd0372fa1ee5e7637f8a4ded801bd0e80839caf411ce21df658a5c"
+    }
+  },
+  "visual_gate": "PENDENTE (aprovacao exclusiva do dono)"
+}

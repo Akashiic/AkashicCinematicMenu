@@ -31,7 +31,7 @@ public final class ConnectionScreenTheme {
         try{
             int gw=g.field_146294_l,gh=g.field_146295_m;if(gw<160||gh<120)return;
             boolean connecting=g.getClass().getName().equals(CONNECTING);
-            String title=connecting?"A TRAVESSIA DE NATAL":String.valueOf(field(g,"field_146306_a"));
+            String title=connecting?"A TRAVESSIA DE VERÃO":String.valueOf(field(g,"field_146306_a"));
             List<String> lines=new ArrayList<String>();
             if(connecting){lines.add(I18n.func_135052_a(field(g,"field_146371_g")==null?"connect.connecting":"connect.authorizing"));String address=currentAddress(mc);if(address!=null)lines.add(address);}
             else{Object raw=field(g,"field_146305_g");if(!(raw instanceof List<?>))return;for(Object line:(List<?>)raw){if(!(line instanceof String))return;lines.add((String)line);}}
@@ -57,7 +57,7 @@ public final class ConnectionScreenTheme {
                 for(GuiButton button:buttons)if(button.field_146125_m){
                     int x=button.field_146128_h,by=button.field_146129_i,bw=button.field_146120_f,bh=button.field_146121_g;
                     boolean hover=event.mouseX>=x&&event.mouseX<x+bw&&event.mouseY>=by&&event.mouseY<by+bh;
-                    NativeVisuals.rect(x,by,bw,bh,hover?0x4A2A1E:NativeVisuals.SLATE,.95);NativeVisuals.rect(x,by,bw,1,NativeVisuals.GOLD,hover?.85:.3);if(hover)NativeVisuals.rect(x,by,2,bh,NativeVisuals.RED,.9);
+                    NativeVisuals.rect(x,by,bw,bh,hover?0x24457E:NativeVisuals.SLATE,.95);NativeVisuals.rect(x,by,bw,1,NativeVisuals.GOLD,hover?.85:.3);if(hover)NativeVisuals.rect(x,by,2,bh,NativeVisuals.RED,.9);
                     centered(mc,button.field_146126_j,x+bw/2,by+(bh-8)/2,button.field_146124_l?NativeVisuals.IVORY:NativeVisuals.DISABLED);
                 }
             }

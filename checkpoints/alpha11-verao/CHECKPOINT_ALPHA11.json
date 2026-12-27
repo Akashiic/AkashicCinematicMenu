@@ -1,0 +1,37 @@
+{
+  "checkpoint": "ACM-ALPHA11-VERAO-2026-12-27",
+  "version": "0.7.0-alpha.11",
+  "parent": {
+    "version": "0.7.0-alpha.10",
+    "jar_sha256": "c62adf736e87528590a236666587b0434ee70b5a2068b1d80967047a1973b34e"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__JAR_PENDING_CI__NOT_RUN_IN_GAME",
+  "jar_sha256": null,
+  "source_art_sha256": "0a4b4487eb3ff249d24c6edcaec19f61a1d9579a1b679950ae8f0f66aa93844e",
+  "requested_by": "dono, 27/12/2026",
+  "gates": [
+    {
+      "gate": "run_core_gates.py e demais suites",
+      "result": "PASSOU",
+      "evidence": "evidence/verao/test-suites.log"
+    },
+    {
+      "gate": "amostras pelo codigo real (rasterizador em software)",
+      "result": "PASSOU",
+      "evidence": "evidence/verao/preview/"
+    },
+    {
+      "gate": "compilacao completa / sonda do transformer",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "runtime no modpack isolado",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "aprovacao visual do dono",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+}

@@ -2,8 +2,8 @@ package br.com.redeakashic.cinematic.render;
 import br.com.redeakashic.cinematic.core.DepthCamera;
 /** Static splash stays lightweight; the menu acquires three actual RGBA depth planes lazily. */
 public final class BackdropRenderer implements AutoCloseable {
-    /** Edicao de Natal: corredor (opaco), perseguidores (plano medio) e a garota com a arvore (primeiro plano). */
-    private static final String[] PLANES={"room.jpg","chasers.png","hero.png"},GLASS={"room-blur.jpg","chasers-blur.png","hero-blur.png"};
+    /** Edicao de Verao: cenario (opaco), formandos (plano medio) e a garota (primeiro plano). */
+    private static final String[] PLANES={"scene.jpg","graduates.png","hero.png"},GLASS={"scene-blur.jpg","graduates-blur.png","hero-blur.png"};
     private final NativeTexture art=new NativeTexture("backdrop.jpg");private NativeTexture blurred;
     private final NativeTexture[] planes=new NativeTexture[3],glass=new NativeTexture[3];
     private final DepthCamera camera=new DepthCamera();private boolean ready,failed,layered;

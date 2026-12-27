@@ -9,7 +9,7 @@ public final class PixelLayout {
         width=w;height=h;sidebar=(int)Math.round(w*.27);unit=Math.max(.50,Math.min(2.1,Math.min(w/1366.0,h/768.0)));
     }
     /**
-     * Fractions of the height: header rule under FORBIDDEN, end of the two-line tagline (shown when h>=600),
+     * Fractions of the height: header rule under the title, end of the two-line tagline (shown when h>=600),
      * button height, the taller Jogar button, the gap between buttons, the larger gap under Jogar, and the Discord top.
      */
     static final double HEADER_RULE=.272,TAGLINE_END=.350,BUTTON=.060,HERO=.081,GAP=.010,HERO_GAP=.026,DISCORD_TOP=.800;

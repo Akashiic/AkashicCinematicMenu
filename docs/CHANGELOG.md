@@ -3,6 +3,13 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.11] — 2026-12-27 — N13 *Edição de Verão / Neon Genesis Zero* (candidata)
+- Pedido do dono: nova arte de fundo com ornamentos, e **Neon Genesis Zero** no lugar de **The End of Forbidden** (menu, loading, transição, telas secundárias e nome do servidor do Jogar). "FORBIDDEN SERIES / 1.7.10" fica.
+- Paralaxe refeita em 3 planos (cenário, formandos, personagem); âncora do corte em X 82 %.
+- Paleta azul de beca, ouro e hibisco; bandeirinhas, hibiscos, flores douradas, cantoneiras e pétalas no lugar de estrela, guirlanda e neve. Botões no mesmo lugar.
+- Ferramentas: `tools/build_verao_layers.py`, `tools/build_verao_gui.py`. Detalhes: `docs/design/N13-verao/README.md`.
+- Status: núcleo e 11 suítes PASSOU; amostras pelo código real; **não rodou no jogo; aprovação visual do dono pendente.**
+
 ## [0.7.0-alpha.10] — 2026-11-17 — novo endereço do servidor (candidata)
 - O botão **Jogar** conecta em `br2.xmxcloud.net:10542` (pedido do dono, 17/11/2026; antes porta `10511`). Mudança só em `core/ServerTarget.PORT`; o teste "exact direct server endpoint" passa a exigir a porta nova.
 - A tela "Conectando" já mostra o endereço real desde a alpha.8, então passa a exibir o novo sozinha.

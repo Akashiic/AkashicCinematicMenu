@@ -4,10 +4,10 @@ import br.com.redeakashic.cinematic.core.PixelLayout;
 import org.lwjgl.opengl.GL11;
 /** Pixel-native composition. Scenic art is independent of text, panels, ornaments and progress. */
 public final class NativeVisuals implements AutoCloseable {
-    /** Edicao de Natal: tinta cafe, ouro de estrela, creme, vermelho de laco e verde pinheiro (tirados da arte). */
-    public static final int INK=0x170D09,SLATE=0x2E1C14,IVORY=0xFFF3DE,GOLD=0xE9BF63,MUTED=0xD4BE9E,ICE=0xFFF7EA,
-        RED=0xC8283C,PINE=0x3B7A47,GLOW=0xFFD98A,DISABLED=0x8C7B6A,DISCORD=0x5865F2,DISCORD_HOT=0x7983F5;
-    private static final int[] BULBS={RED,GLOW,PINE,ICE};
+    /** Edicao de Verao: azul de beca, ouro, creme, vermelho de hibisco, rosa de buganvilia e azul do mar (tirados da arte). */
+    public static final int INK=0x0A1530,SLATE=0x17305C,IVORY=0xFFF6E4,GOLD=0xF2C45A,MUTED=0xC3D0E4,ICE=0xFFFBF2,
+        RED=0xD82B35,PINK=0xEC5AA8,SEA=0x35B7DC,LEAF=0x4E9A4A,DISABLED=0x7F8CA3,DISCORD=0x5865F2,DISCORD_HOT=0x7983F5;
+    private static final int[] FLAGS={GOLD,RED,ICE,SEA},PETALS={PINK,0xF58CC4,PINK,GOLD};
     public final NativeLayout layout;private BackdropRenderer backdrop;private final UiTypography type=new UiTypography();
     public double playPressAge=-1;public boolean depthEnabled=true,heroAnimation=true;
     public static long menuFrames,startupFrames;public static int lastWidth,lastHeight;
@@ -23,43 +23,65 @@ public final class NativeVisuals implements AutoCloseable {
         rect(Math.round(x),Math.round(y),Math.ceil(w),1,color,alpha);rect(Math.round(x),Math.round(y+h-1),Math.ceil(w),1,color,alpha);
         rect(Math.round(x),Math.round(y),1,Math.ceil(h),color,alpha);rect(Math.round(x+w-1),Math.round(y),1,Math.ceil(h),color,alpha);
     }
-    /** Estrela de cinco pontas preenchida (cinco "pipas" convexas), com halo opcional. */
-    public static void star(double x,double y,double radius,int color,double alpha,double halo){
-        if(radius<=0||alpha<=0)return;
-        for(int k=3;k>=1&&halo>0;k--)starShape(x,y,radius*(1+k*.45),color,alpha*halo*(.10/k));
-        starShape(x,y,radius,color,alpha);
-    }
-    private static void starShape(double x,double y,double radius,int color,double alpha){
-        double inner=radius*.42;GL11.glDisable(GL11.GL_TEXTURE_2D);
-        GL11.glColor4d(((color>>16)&255)/255.0,((color>>8)&255)/255.0,(color&255)/255.0,Math.max(0,Math.min(1,alpha)));
-        GL11.glBegin(GL11.GL_QUADS);
-        for(int i=0;i<5;i++){
-            double tip=-Math.PI/2+i*2*Math.PI/5,l=tip-Math.PI/5,r=tip+Math.PI/5;
-            GL11.glVertex2d(x,y);GL11.glVertex2d(x+Math.cos(l)*inner,y+Math.sin(l)*inner);
-            GL11.glVertex2d(x+Math.cos(tip)*radius,y+Math.sin(tip)*radius);GL11.glVertex2d(x+Math.cos(r)*inner,y+Math.sin(r)*inner);
+    private static void color(int rgb,double alpha){GL11.glColor4d(((rgb>>16)&255)/255.0,((rgb>>8)&255)/255.0,(rgb&255)/255.0,Math.max(0,Math.min(1,alpha)));}
+    private static void disc(double x,double y,double radius,int rgb,double alpha){ellipse(x,y,radius,radius,0,rgb,alpha);}
+    /** Elipse preenchida (setores em quads), com o eixo maior rx girado de "angle". */
+    private static void ellipse(double x,double y,double rx,double ry,double angle,int rgb,double alpha){
+        if(rx<=0||ry<=0||alpha<=0)return;
+        int n=Math.max(4,Math.min(16,(int)Math.ceil(Math.max(rx,ry)*.8)+3));double c=Math.cos(angle),d=Math.sin(angle);
+        GL11.glDisable(GL11.GL_TEXTURE_2D);color(rgb,alpha);GL11.glBegin(GL11.GL_QUADS);
+        for(int i=0;i<n;i++){
+            GL11.glVertex2d(x,y);
+            for(int k=0;k<3;k++){double t=(i*2+k)*Math.PI/n,ex=Math.cos(t)*rx,ey=Math.sin(t)*ry;GL11.glVertex2d(x+ex*c-ey*d,y+ex*d+ey*c);}
         }
         GL11.glEnd();
     }
-    /** Guirlanda de luzes: fio em curva e lampadas alternadas; pisca apenas quando ha movimento permitido. */
-    public static void garland(double x0,double x1,double y,double sag,int bulbs,double s,double age,boolean animate,double alpha){
-        if(x1<=x0||alpha<=0||bulbs<2)return;
+    /** Flor dourada de cinco petalas (a do grampo e dos olhos da personagem), com halo opcional. */
+    public static void blossom(double x,double y,double radius,int rgb,double alpha,double halo){
+        if(radius<=0||alpha<=0)return;
+        for(int k=3;k>=1&&halo>0;k--)disc(x,y,radius*(1+k*.45),rgb,alpha*halo*(.10/k));
+        for(int i=0;i<5;i++){double t=-Math.PI/2+i*2*Math.PI/5;ellipse(x+Math.cos(t)*radius*.58,y+Math.sin(t)*radius*.58,radius*.42,radius*.36,t,rgb,alpha);}
+        disc(x,y,radius*.34,rgb,alpha);
+        if(radius>=5)disc(x,y,radius*.17,INK,alpha*.75);
+    }
+    /** Hibisco vermelho com folhas e estame dourado, como o do cabelo da personagem. */
+    public static void hibiscus(double x,double y,double radius,double turn,double alpha){
+        if(radius<=0||alpha<=0)return;
+        for(int i=0;i<3;i++){double t=turn+.5+i*2.1;ellipse(x+Math.cos(t)*radius*.95,y+Math.sin(t)*radius*.95,radius*.50,radius*.20,t,LEAF,alpha);}
+        for(int i=0;i<5;i++){double t=turn+i*2*Math.PI/5;ellipse(x+Math.cos(t)*radius*.52,y+Math.sin(t)*radius*.52,radius*.50,radius*.40,t,i%2==0?RED:0xE8434A,alpha);}
+        disc(x,y,radius*.26,0x8E1020,alpha);
+        double t=turn-.55;
+        for(int i=1;i<=4;i++)disc(x+Math.cos(t)*radius*.17*i,y+Math.sin(t)*radius*.17*i,Math.max(.8,radius*(i==4?.12:.07)),GOLD,alpha);
+    }
+    /** Varal de bandeirinhas: cordao dourado em curva; balanca apenas quando ha movimento permitido. */
+    public static void bunting(double x0,double x1,double y,double sag,int flags,double s,double age,boolean animate,double alpha){
+        if(x1<=x0||alpha<=0||flags<2)return;
         int segments=Math.max(12,(int)((x1-x0)/(3*Math.max(.5,s))));
-        for(int i=0;i<segments;i++){double t=(double)i/segments,cx=x0+(x1-x0)*t,cy=y+sag*4*t*(1-t);rect(cx,Math.round(cy),Math.max(1,(x1-x0)/segments+.5),1,0x2A3A22,alpha*.85);}
-        double size=Math.max(3,Math.round(4*s));
-        for(int i=0;i<bulbs;i++){
-            double t=(i+.5)/bulbs,cx=x0+(x1-x0)*t,cy=y+sag*4*t*(1-t)+1;int c=BULBS[i%BULBS.length];
-            double twinkle=animate?.55+.45*Math.max(0,Math.sin(age*1.7+i*2.31)):.85;
-            rect(cx-size*2,cy-size*.5,size*5,size*4,c,alpha*.07*twinkle);rect(cx-size,cy,size*3,size*2.6,c,alpha*.12*twinkle);
-            rect(cx-size*.5,cy+size*.5,size,size*1.3,c,alpha*(.55+.45*twinkle));
-            rect(cx-size*.5,cy,size,Math.max(1,size*.45),0x3A3328,alpha*.9);
+        for(int i=0;i<segments;i++){double t=(double)i/segments;rect(x0+(x1-x0)*t,Math.round(y+sag*4*t*(1-t)),Math.max(1,(x1-x0)/segments+.5),1,GOLD,alpha*.75);}
+        double half=Math.min(7*s,(x1-x0)/flags*.36),drop=half*2.1;
+        for(int i=0;i<flags;i++){
+            double t=(i+.5)/flags,cx=x0+(x1-x0)*t,cy=Math.round(y+sag*4*t*(1-t))+1,slope=sag*4*(1-2*t)/(x1-x0)*half;
+            double sway=animate?Math.sin(age*1.4+i*.9)*half*.22:0;
+            GL11.glDisable(GL11.GL_TEXTURE_2D);color(FLAGS[i%FLAGS.length],alpha*.95);GL11.glBegin(GL11.GL_QUADS);
+            GL11.glVertex2d(cx-half,cy-slope);GL11.glVertex2d(cx+half,cy+slope);GL11.glVertex2d(cx+sway,cy+drop);GL11.glVertex2d(cx+sway,cy+drop);GL11.glEnd();
         }
     }
-    /** Neve leve e deterministica (sem estado, sem threads); usa apenas a idade do quadro. */
-    public static void snow(double x0,double width,double height,int count,double s,double age,double alpha){
+    /** Petalas de buganvilia e confete dourado; deterministico (sem estado, sem threads), usa apenas a idade do quadro. */
+    public static void petals(double x0,double width,double height,int count,double s,double age,double alpha){
         for(int i=0;i<count;i++){
-            double seed=(i*.61803398875)%1,speed=.010+.012*((i*.7548776662)%1),size=Math.max(1,Math.round(s*(1+(i%3)*.75)));
-            double y=((i*.381966+age*speed)%1)*height,x=x0+seed*width+Math.sin(age*.6+i*1.3)*6*s;
-            rect(x,y,size,size,ICE,alpha*(.22+.18*(i%3)));
+            double seed=(i*.61803398875)%1,speed=.016+.018*((i*.7548776662)%1),size=s*(2.6+(i%3)*1.1);
+            double y=((i*.381966+age*speed)%1)*height,x=x0+((seed+age*speed*.35)%1)*width+Math.sin(age*.8+i*1.3)*10*s;
+            // O segundo eixo encolhe e volta: a petala parece girar no ar.
+            ellipse(x,y,size,size*(.25+.40*Math.abs(Math.sin(age*1.1+i*1.7))),age*.5+i*2.4,PETALS[i%PETALS.length],alpha*(.62+.12*(i%3)));
+        }
+    }
+    /** Cantoneiras douradas com flor, por cima do contorno de um painel. */
+    public static void corners(double x,double y,double w,double h,double s,boolean top,double alpha){
+        double arm=26*s,gap=4*s,r=3.6*s;
+        for(int i=top?0:2;i<4;i++){
+            double cx=i%2==0?x+gap:x+w-gap,cy=i<2?y+gap:y+h-gap;int dx=i%2==0?1:-1,dy=i<2?1:-1;
+            rect(Math.round(dx>0?cx:cx-arm),Math.round(cy),arm,1,GOLD,alpha*.75);rect(Math.round(cx),Math.round(dy>0?cy:cy-arm),1,arm,GOLD,alpha*.75);
+            blossom(cx+dx*6*s,cy+dy*6*s,r,GOLD,alpha,0);
         }
     }
     public void transform(int w,int h){layout.resize(w,h);lastWidth=w;lastHeight=h;}
@@ -73,20 +95,22 @@ public final class NativeVisuals implements AutoCloseable {
     public void menu(double age,double px,double py,double visibility,double[] highlights,boolean motion,boolean particles){
         menuFrames++;double w=layout.width,h=layout.height,s=layout.pixels.unit,p=layout.sidebar,c=p/2;
         prepareMenu();backdrop.drawDepth(layout.width,layout.height,1,motion?px:0,motion?py:0,motion&&depthEnabled);
-        if(motion&&particles)snow(p,w-p,h,46,s,age,1);
-        backdrop.glass(0,0,p,h,.92);rect(0,0,p,h,INK,.70);rect(p-1,0,1,h,GOLD,.30);
-        outline(Math.round(p*.05),Math.round(h*.045),Math.round(p*.90),Math.round(h*.93),GOLD,.16);
-        garland(p*.05,p*.95,h*.045,22*s,9,s,age,motion,1);
-        star(c,h*.098,10*s,GOLD,.95,motion?.85+.15*Math.sin(age*1.1):.9);
-        center("THE END OF",c,h*.140,11*s,p*.80,false,3*s,MUTED,1);
-        center("FORBIDDEN",c,h*.180,43*s,p*.86,true,1.3*s,IVORY,1);
-        double rule=layout.pixels.headerRuleY();rect(p*.23,rule,p*.54,1,GOLD,.35);star(c,rule,4.5*s,RED,.95,0);
-        if(h>=600){center("Até nos corredores sem fim,",c,h*.300,11*s,p*.83,true,1*s,IVORY,.88);center("o Natal encontra caminho.",c,h*.326,11*s,p*.83,true,.7*s,IVORY,.88);}
+        if(motion&&particles)petals(p,w-p,h,34,s,age,1);
+        backdrop.glass(0,0,p,h,.92);rect(0,0,p,h,INK,.72);rect(p-1,0,1,h,GOLD,.45);
+        double fx=Math.round(p*.05),fy=Math.round(h*.045),fw=Math.round(p*.90),fh=Math.round(h*.93);
+        outline(fx,fy,fw,fh,GOLD,.22);corners(fx,fy,fw,fh,s*.7,false,.9);
+        bunting(fx,fx+fw,fy,20*s,11,s,age,motion,1);
+        hibiscus(fx+2*s,fy+2*s,13*s,.35,1);hibiscus(fx+fw-2*s,fy+2*s,13*s,2.4,1);
+        center("NEON GENESIS",c,h*.119,22*s,p*.80,true,2.6*s,GOLD,1);
+        center("ZERO",c,h*.158,66*s,p*.86,true,7*s,IVORY,1);
+        double rule=layout.pixels.headerRuleY();rect(p*.23,rule,p*.23,1,GOLD,.45);rect(p*.54,rule,p*.23,1,GOLD,.45);
+        blossom(c,rule,6*s,GOLD,1,motion?.85+.15*Math.sin(age*1.1):.9);
+        if(h>=600){center("O verão chegou, o ano termina,",c,h*.300,11*s,p*.83,true,.8*s,IVORY,.92);center("e tudo recomeça do zero.",c,h*.326,11*s,p*.83,true,.8*s,IVORY,.92);}
         String[] actions={"JOGAR","SINGLE","MULTI","OPÇÕES","SAIR"};
         for(int i=0;i<PixelLayout.MAIN;i++){
             double x=layout.pixels.targetX(i),y=layout.pixels.buttonY(i),bw=layout.pixels.targetWidth(i),bh=layout.pixels.buttonHeight(i),hot=Math.max(0,Math.min(1,highlights[i]));
             if(i==0)HeroButton.draw(x,y,bw,bh,age,hot,playPressAge,visibility,motion&&heroAnimation);
-            else{rect(x,y,bw,bh,SLATE,(.30+hot*.40)*visibility);outline(x,y,bw,bh,GOLD,(.20+hot*.50)*visibility);if(hot>.005){rect(x,y,2,bh,RED,hot*visibility);rect(x+2,y,1,bh,GOLD,hot*.6*visibility);}}
+            else{rect(x,y,bw,bh,SLATE,(.30+hot*.40)*visibility);outline(x,y,bw,bh,GOLD,(.20+hot*.50)*visibility);if(hot>.005){rect(x,y,2,bh,RED,hot*visibility);rect(x+2,y,1,bh,GOLD,hot*.6*visibility);blossom(x+bw-15*s,y+bh/2,5*s,GOLD,hot*visibility,0);}}
             text("0"+(i+1),x+12*s,y+(bh-10*s)/2,9*s,24*s,false,1*s,i==0?0xFFF5E8:GOLD,visibility*.88);
             double label=i==0?23*s:19*s;
             text(actions[i],x+36*s,y+(bh-label)/2-1,label,bw-(i==0?67:48)*s,true,1*s,i==0?0xFFFFFF:IVORY,visibility);
@@ -94,10 +118,11 @@ public final class NativeVisuals implements AutoCloseable {
         discord(layout.pixels.buttonX(),layout.pixels.discordY(),layout.pixels.buttonWidth(),layout.pixels.discordHeight(),s,Math.max(0,Math.min(1,highlights[PixelLayout.DISCORD])),visibility);
         text("REDE AKASHIC",p*.10,h*.877,10*s,p*.80,false,2*s,GOLD,1);
         text("FORBIDDEN SERIES  /  1.7.10",p*.10,h*.919,8*s,p*.80,false,1*s,MUTED,1);
-        rect(p*.10,h*.947+2*s,4*s,4*s,RED,.9);rect(p*.10+7*s,h*.947+2*s,4*s,4*s,PINE,.95);
-        text("EDIÇÃO DE NATAL 2026",p*.10+16*s,h*.947,8*s,p*.74,false,1*s,MUTED,.85);
-        shadeV(p,h*.80,w-p,h*.20,INK,0,.55);
-        quote("Corra. O Natal não espera.",w*.79,h*.897,23*s,w*.37,.3*s,s,1);
+        blossom(p*.10+5*s,h*.947+5*s,5*s,PINK,1,0);
+        text("EDIÇÃO DE VERÃO 2027",p*.10+16*s,h*.947,8*s,p*.74,false,1*s,MUTED,.85);
+        // A frase fica no patio, entre o painel e a personagem: a direita a camiseta da arte ja traz texto.
+        shadeCorner(p,h*.76,w*.30,h*.24,INK,.95);
+        quote("Capelos ao alto!",w*.355,h*.897,23*s,w*.150,.3*s,s,1);
     }
     private static int mixRgb(int a,int b,double t){t=Math.max(0,Math.min(1,t));
         return ((int)((a>>16&255)*(1-t)+(b>>16&255)*t)<<16)|((int)((a>>8&255)*(1-t)+(b>>8&255)*t)<<8)|(int)((a&255)*(1-t)+(b&255)*t);}
@@ -122,20 +147,21 @@ public final class NativeVisuals implements AutoCloseable {
     }
     public void startup(LoadState state,double elapsed,double alpha,boolean animate){
         startupFrames++;double w=layout.width,h=layout.height,s=layout.pixels.unit,a=Math.max(0,Math.min(1,alpha));
-        background(a,0,0);shade(0,0,w*.69,h,INK,.80*a,0);shadeV(0,h*.78,w,h*.22,INK,0,.62*a);
+        background(a,0,0);shade(0,0,w*.44,h,INK,.84*a,.68*a);shade(w*.44,0,w*.24,h,INK,.68*a,0);shadeV(0,h*.78,w,h*.22,INK,0,.62*a);
         outline(Math.round(w*.025),Math.round(h*.03),Math.round(w*.95),Math.round(h*.94),GOLD,.22*a);
-        garland(w*.30,w*.60,h*.03,34*s,11,s,elapsed,animate,a);
-        star(w*.061,h*.076+2*s,7*s,GOLD,.95*a,.6);
+        corners(w*.025,h*.03,w*.95,h*.94,s,true,.9*a);
+        bunting(w*.30,w*.60,h*.03,30*s,13,s,elapsed,animate,a);hibiscus(w*.30,h*.03+2*s,13*s,.35,a);hibiscus(w*.60,h*.03+2*s,13*s,2.4,a);
+        blossom(w*.063,h*.076+2*s,9*s,GOLD,a,.6);
         text("REDE AKASHIC",w*.084,h*.058,12*s,w*.35,false,3*s,IVORY,a);
         text("FORBIDDEN SERIES / 1.7.10",w*.084,h*.085,8*s,w*.35,false,1.3*s,MUTED,a);
-        double hero=w*.30;star(hero,h*.232,13*s,GOLD,a,animate?.8+.2*Math.sin(elapsed*1.1):.9);
-        center("THE END OF",hero,h*.306,14*s,w*.48,false,5*s,MUTED,a);
-        center("FORBIDDEN",hero,h*.356,74*s,w*.53,true,3*s,IVORY,a);
-        rect(hero-w*.10,h*.492,w*.20,1,GOLD,.55*a);star(hero,h*.492,6*s,RED,a,0);
-        if(h>=600)center("Acendam as luzes: o Natal chegou aos corredores.",hero,h*.522,14*s,w*.48,true,.45*s,IVORY,.86*a);
+        double hero=w*.30;blossom(hero,h*.212,13*s,GOLD,a,animate?.8+.2*Math.sin(elapsed*1.1):.9);
+        center("NEON GENESIS",hero,h*.262,34*s,w*.48,true,5*s,GOLD,a);
+        center("ZERO",hero,h*.316,108*s,w*.53,true,14*s,IVORY,a);
+        rect(hero-w*.10,h*.492,w*.085,1,GOLD,.6*a);rect(hero+w*.015,h*.492,w*.085,1,GOLD,.6*a);hibiscus(hero,h*.492,9*s,.35,a);
+        if(h>=600)center("O sol já nasceu: um novo capítulo vai começar.",hero,h*.522,14*s,w*.48,true,.45*s,IVORY,.92*a);
         double x=Math.round(w*.055),y=Math.round(h*.612),cw=Math.round(w*.48),ch=Math.round(170*s);
         backdrop.glass(x,y,cw,ch,.68*a);rect(x,y,cw,ch,INK,.76*a);outline(x,y,cw,ch,GOLD,.40*a);rect(x,y,cw,2,RED,.70*a);
-        text("PREPARANDO A NOITE FELIZ",x+20*s,y+17*s,9*s,cw*.78,false,1.55*s,GOLD,a);
+        text("PREPARANDO O NOVO CAPÍTULO",x+20*s,y+17*s,9*s,cw*.78,false,1.55*s,GOLD,a);
         String fraction=state.total>0?state.step+" / "+state.total:"";
         text(fraction,x+cw-88*s,y+17*s,8*s,70*s,false,.25*s,MUTED,a);
         text(state.title,x+20*s,y+51*s,27*s,cw-140*s,true,.1*s,IVORY,a);
@@ -149,21 +175,19 @@ public final class NativeVisuals implements AutoCloseable {
         text(state.branch,bx,y+145*s,9*s,bw,false,0,MUTED,.88*a);
         text("Progresso da etapa ativa / Forge",x,y+ch+12*s,9*s,cw*.8,false,.3*s,MUTED,.85*a);
         text(String.format(java.util.Locale.ROOT,"%02d:%02d",(int)elapsed/60,(int)elapsed%60),x+cw-62*s,y+ch+12*s,9*s,62*s,false,0,MUTED,a);
-        text("NOITE FELIZ",w*.05,h*.918,9*s,w*.3,false,2*s,GOLD,a);
-        text("EDIÇÃO DE NATAL  ·  REDE AKASHIC",w*.05,h*.944,8*s,w*.35,false,1.2*s,MUTED,.85*a);
-        quote("Leve a árvore.",w*.80,h*.840,24*s,w*.30,.2*s,s,a);
-        quote("Não olhe para trás.",w*.80,h*.886,24*s,w*.30,.2*s,s,a);
-        text("FORGE 1.7.10",w*.83,h*.944,8*s,w*.14,false,1.5*s,GOLD,.9*a);
+        text("BOAS FÉRIAS",w*.05,h*.918,9*s,w*.3,false,2*s,GOLD,a);
+        text("EDIÇÃO DE VERÃO  ·  REDE AKASHIC  ·  FORGE 1.7.10",w*.05,h*.944,8*s,w*.35,false,1.2*s,MUTED,.85*a);
     }
     /** Fundo das telas de transicao (TransitionTheme); fica aqui para ser renderizavel fora do jogo. */
     public static void transition(BackdropRenderer backdrop,UiTypography text,int w,int h){
         backdrop.draw(w,h,1);rect(0,0,w,h,INK,.66);
         double scale=Math.max(.65,Math.min(2,Math.min(w/1366.0,h/768.0)));
-        garland(w*.10,w*.34,h*.045,26*scale,8,scale,0,false,.95);garland(w*.34,w*.58,h*.045,26*scale,8,scale,.9,false,.95);
-        text.centered("THE END OF FORBIDDEN",w*.5,h*.14,32*scale,w*.80,true,2*scale,IVORY,.94);
-        rect(w*.37,h*.25,w*.26,1,GOLD,.65);star(w*.5,h*.25,5*scale,RED,.95,0);
+        for(int i=0;i<3;i++)bunting(w*(.08+.28*i),w*(.36+.28*i),h*.045,24*scale,11,scale,0,false,.95);
+        for(int i=0;i<4;i++)hibiscus(w*(.08+.28*i),h*.045,12*scale,.35+i*.7,1);
+        text.centered("NEON GENESIS ZERO",w*.5,h*.14,32*scale,w*.80,true,2*scale,IVORY,.94);
+        rect(w*.37,h*.25,w*.115,1,GOLD,.65);rect(w*.515,h*.25,w*.115,1,GOLD,.65);blossom(w*.5,h*.25,8*scale,GOLD,1,.6);
         rect(w*.10,h*.38,w*.80,h*.26,INK,.58);
-        text.centered("A TRAVESSIA DE NATAL",w*.5,h*.77,13*scale,w*.8,false,3*scale,GOLD,.92);
+        text.centered("A TRAVESSIA DE VERÃO",w*.5,h*.77,13*scale,w*.8,false,3*scale,GOLD,.92);
         text.centered("REDE AKASHIC",w*.5,h*.83,10*scale,w*.8,false,2*scale,MUTED,.85);
     }
     private static void shade(double x,double y,double w,double h,int colour,double left,double right){
@@ -171,6 +195,11 @@ public final class NativeVisuals implements AutoCloseable {
         double r=((colour>>16)&255)/255.0,g=((colour>>8)&255)/255.0,b=(colour&255)/255.0;
         GL11.glBegin(GL11.GL_QUADS);GL11.glColor4d(r,g,b,left);GL11.glVertex2d(x,y);GL11.glVertex2d(x,y+h);
         GL11.glColor4d(r,g,b,right);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);GL11.glEnd();
+    }
+    /** Sombra que parte do canto inferior esquerdo e some nos outros tres (sem borda visivel). */
+    private static void shadeCorner(double x,double y,double w,double h,int colour,double alpha){
+        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glShadeModel(GL11.GL_SMOOTH);GL11.glBegin(GL11.GL_QUADS);
+        color(colour,alpha);GL11.glVertex2d(x,y+h);color(colour,0);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);GL11.glVertex2d(x,y);GL11.glEnd();
     }
     private static void shadeV(double x,double y,double w,double h,int colour,double top,double bottom){
         GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glShadeModel(GL11.GL_SMOOTH);
