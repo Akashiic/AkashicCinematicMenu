@@ -2,9 +2,10 @@
   "checkpoint": "ACM-ALPHA14-BGM-2026-12-27",
   "version": "0.7.0-alpha.14",
   "parent": {
-    "version": "0.7.0-alpha.13"
+    "version": "0.7.0-alpha.13",
+    "jar_sha256": "452219ea6abb32d2c37173719a8cdcc877b2e9d94e54c7bc31693411872867b7"
   },
-  "status": "IMPLEMENTED__CORE_TESTED__CI_PENDING__NOT_RUN_IN_GAME",
+  "status": "IMPLEMENTED__CORE_TESTED__CI_BUILT__NOT_RUN_IN_GAME",
   "requested_by": "dono, 27/12/2026",
   "bgm": {
     "sha256": "99440d2d1190ae3b96806bd106a0d850060144da263650a80a43c32b3e8c8dd5",
@@ -25,7 +26,8 @@
     },
     {
       "gate": "compilacao completa / sonda do transformer",
-      "result": "NAO EXECUTADO"
+      "result": "PASSOU",
+      "evidence": "https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52059322297"
     },
     {
       "gate": "runtime no modpack isolado",
@@ -36,5 +38,8 @@
       "result": "PENDENTE"
     }
   ],
-  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)",
+  "jar_sha256": "43d8d1186f8118116037c124e2c6b105be6a1069050c575637b1b49fd7f3f625",
+  "jar_bytes": 20071521,
+  "jar_note": "build-jar https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52059322297 (commit 4a9f3fc; SHA-256 e tamanho lidos do registro do artifact no GitHub)"
 }

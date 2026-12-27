@@ -6,11 +6,13 @@ Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md
 ## [0.7.0-alpha.14] — 2026-12-27 — *BGM NGZERO* (candidata)
 - **BGM do menu trocada** pela faixa enviada pelo dono (146,34 s, `99440d2d…`), convertida de MP3 para Ogg/Vorbis. O volume medido (-12,3 LUFS) é praticamente o da anterior (-12,5). O silêncio de 0,1 s de cada ponta saiu, para a repetição emendar melhor.
 - Nenhuma mudança de código: entrada, saída, repetição e controle de volume são os mesmos.
+- JAR (CI): 20.071.521 bytes, SHA-256 `43d8d1186f8118116037c124e2c6b105be6a1069050c575637b1b49fd7f3f625`.
 - Status: arquivo lido inteiro pelo decodificador do jogo (JOrbis) PASSOU; **não tocou no jogo; aprovação sonora do dono pendente.**
 
 ## [0.7.0-alpha.13] — 2026-12-27 — *Janela NGZERO* (candidata)
 - Pedido do dono: a janela do jogo passa de "Minecraft 1.7.10" para **"NGZERO 26.?.?"** (texto literal), com ícone da **Hu Tao** em 9 tamanhos (16 a 256 px), feito da arte dele (`tools/build_window_icon.py`).
 - Aplicado logo depois que a janela é criada e conferido ao abrir o menu, caso outro mod troque o título. Se falhar, fica o original. `-Dakashic.cinematic.disabled=true` desliga.
+- JAR (CI): 20.801.875 bytes, SHA-256 `452219ea6abb32d2c37173719a8cdcc877b2e9d94e54c7bc31693411872867b7`.
 - Status: núcleo e 13 suítes PASSOU; janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO; aprovação visual do dono pendente.**
 
 ## [0.7.0-alpha.12] — 2026-12-27 — N14 *Verão v2: cena animada* (candidata)
