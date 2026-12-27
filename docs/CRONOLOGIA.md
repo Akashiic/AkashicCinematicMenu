@@ -221,6 +221,11 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 * O dono envia uma nova arte (formatura à beira-mar, 1672×941) e pede o fundo novo com ornamentos e o título **Neon Genesis Zero** no lugar de **The End of Forbidden**. [DOC]
 * A Edição de Natal sai do menu; a arte e as ferramentas dela ficam no repositório como histórico.
 
+### Fase 18 — 0.7.0-alpha.12: Verão v2, cena animada (27/12/2026)
+
+* O dono envia `Akashic-Verao-v2.zip` (cena sem a personagem, personagem recortada, piscada e o rig em C++ da animação) e pede algo "mais evoluído e animado", com paralaxe e a escola em camada própria. [DOC]
+* O rig dele vira malha desenhada pelo mod em tempo real; o cenário é separado em cinco profundidades, mais duas da Hu Tao (mechas e corpo). Os vídeos do pacote serviram só de referência.
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

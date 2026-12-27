@@ -6,7 +6,7 @@
 
 **0.7.0-alpha.4** (SHA-256 `7dbf5177c4e26edea3c0d5caceafac6d4ec013eee6d543d2dbe80066d4c0fb4a`, 81 classes) está **compilada, reproduzível e testada em escopo dirigido no modpack completo (exit=0)**, mas a **aprovação visual/sonora do dono ainda está PENDENTE**, não há "liberação geral" e há um problema conhecido de coexistência com o Angelica (OI-01).
 
-> **Atualização 27/12/2026:** `src/` contém a **0.7.0-alpha.11** = alpha.10 com a Edição de Verão e o título Neon Genesis Zero (OI-23).
+> **Atualização 27/12/2026:** `src/` contém a **0.7.0-alpha.12** = alpha.11 (Edição de Verão, Neon Genesis Zero) com a cena animada em 7 camadas (OI-23, OI-24).
 >
 > **Atualização 17/11/2026 (noite, 2):** a **0.7.0-alpha.10** = alpha.9 com o Jogar em `br2.xmxcloud.net:10542`.
 >

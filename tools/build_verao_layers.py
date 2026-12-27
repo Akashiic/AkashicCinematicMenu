@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Camadas de paralaxe da edicao de Verao (0.7.0-alpha.11).
+"""HISTORICO (0.7.0-alpha.11): substituido por build_verao_v2_layers.py; nao rode sobre as camadas atuais.
+
+Camadas de paralaxe da edicao de Verao (0.7.0-alpha.11).
 
 Fonte unica: docs/design/N13-verao/source/verao-source.png (1672x941, arte do dono), ampliada uma vez
 (Lanczos) para 2000x1126. As mascaras versionadas em masks/ dispensam rede e modelo de IA no build.

@@ -59,7 +59,7 @@ public final class CinematicMenu extends GuiScreen {
                     double target=i==selected?1:0;if(reduced)highlights[i].reset(target);else highlights[i].step(target,dt);
                     values[i]=highlights[i].position();
                 }
-                visuals.transform(w,h);visuals.playPressAge=clock.elapsed()-playPressedAt;visuals.depthEnabled=config.layeredParallax&&config.parallax>0;visuals.heroAnimation=config.animatedPlay;
+                visuals.transform(w,h);visuals.playPressAge=clock.elapsed()-playPressedAt;visuals.depthEnabled=config.layeredParallax&&config.parallax>0;visuals.sceneAnimation=config.animatedScene;visuals.heroAnimation=config.animatedPlay;
                 visuals.menu(clock.elapsed(),mouseX.position()*config.parallax,mouseY.position()*config.parallax,flow.visibility(),values,!reduced,config.particles);
                 // Only actual splash completion allows the handoff; this does not hold up loading.
                 if(fadeFromBoot&&!reduced&&visitAge<.45)visuals.startup(SplashHooks.last,SplashHooks.elapsedSeconds,1-visitAge/.45,false);

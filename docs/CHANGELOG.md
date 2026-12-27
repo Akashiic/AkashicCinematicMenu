@@ -3,6 +3,15 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.12] — 2026-12-27 — N14 *Verão v2: cena animada* (candidata)
+- Pedido do dono: usar os assets dele (`Akashic-Verao-v2.zip`) para um fundo animado, com paralaxe melhor e **a escola atrás da Hu Tao em camada própria**.
+- Paralaxe em **7 camadas** (antes 3): céu e mar, escola, formandos com os capelos, portão com o jardim, árvore, mechas e Hu Tao. O que cada uma escondia foi reconstruído. Aproximação fixa de 2 %, para a margem nunca aparecer.
+- **Hu Tao animada pelo próprio jogo** (malha, sem vídeo): respiração, leque, giro do rosto, vento no cabelo e na manga, piscada, brilho dos olhos e dos óculos e gotas de suor, portados do rig em C++ do dono, em ciclo de 10 s.
+- Cenário vivo: capelos sobem e giram, a turma pula, palmeiras, faixas, flores e folhas balançam, nuvens derivam, o lampião pulsa.
+- Opção nova `motion.animatedScene` (padrão ligada). F7 / movimento reduzido e falha de textura continuam na arte parada.
+- Ferramentas: `tools/segment_verao_v2.py`, `tools/build_verao_v2_layers.py`, `tools/verao_cels.cpp`. Teste novo: `SceneTests`. Detalhes: `docs/design/N14-verao-v2/README.md`.
+- Status: núcleo e 12 suítes PASSOU; amostras pelo código real; sonda gráfica em OpenGL real por software (Mesa) PASSOU; **não rodou no jogo; aprovação visual do dono pendente.**
+
 ## [0.7.0-alpha.11] — 2026-12-27 — N13 *Edição de Verão / Neon Genesis Zero* (candidata)
 - Pedido do dono: nova arte de fundo com ornamentos, e **Neon Genesis Zero** no lugar de **The End of Forbidden** (menu, loading, transição, telas secundárias e nome do servidor do Jogar). "FORBIDDEN SERIES / 1.7.10" vira **FORBIDDEN SERIES / VERSÃO DESCONHECIDA** no menu e no loading, e "FORGE 1.7.10" sai do loading (pedido do dono: sem "1.7.10").
 - Paralaxe refeita em 3 planos (cenário, formandos, personagem); âncora do corte em X 82 %.

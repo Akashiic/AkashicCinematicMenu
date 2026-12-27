@@ -9,7 +9,7 @@ public final class NativeVisuals implements AutoCloseable {
         RED=0xD82B35,PINK=0xEC5AA8,SEA=0x35B7DC,LEAF=0x4E9A4A,DISABLED=0x7F8CA3,DISCORD=0x5865F2,DISCORD_HOT=0x7983F5;
     private static final int[] FLAGS={GOLD,RED,ICE,SEA},PETALS={PINK,0xF58CC4,PINK,GOLD};
     public final NativeLayout layout;private BackdropRenderer backdrop;private final UiTypography type=new UiTypography();
-    public double playPressAge=-1;public boolean depthEnabled=true,heroAnimation=true;
+    public double playPressAge=-1;public boolean depthEnabled=true,sceneAnimation=true,heroAnimation=true;
     public static long menuFrames,startupFrames;public static int lastWidth,lastHeight;
     public NativeVisuals(String profile){layout=new NativeLayout(profile);}
     public void prepareMenu(){if(backdrop==null)backdrop=new BackdropRenderer();}
@@ -94,7 +94,7 @@ public final class NativeVisuals implements AutoCloseable {
     }
     public void menu(double age,double px,double py,double visibility,double[] highlights,boolean motion,boolean particles){
         menuFrames++;double w=layout.width,h=layout.height,s=layout.pixels.unit,p=layout.sidebar,c=p/2;
-        prepareMenu();backdrop.drawDepth(layout.width,layout.height,1,motion?px:0,motion?py:0,motion&&depthEnabled);
+        prepareMenu();backdrop.drawDepth(layout.width,layout.height,1,motion?px:0,motion?py:0,age,sceneAnimation,motion&&depthEnabled);
         if(motion&&particles)petals(p,w-p,h,34,s,age,1);
         backdrop.glass(0,0,p,h,.92);rect(0,0,p,h,INK,.72);rect(p-1,0,1,h,GOLD,.45);
         double fx=Math.round(p*.05),fy=Math.round(h*.045),fw=Math.round(p*.90),fh=Math.round(h*.93);

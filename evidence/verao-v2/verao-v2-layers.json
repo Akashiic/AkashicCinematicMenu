@@ -1,0 +1,167 @@
+{
+  "sources": {
+    "masks/arvore.png": "8315918d8f2c3720725fc3860e615e31fa04ec6394aeccbdd4c3c304cbfc806f",
+    "masks/corpo.png": "7f7bace6c1a5639b38d35be174bb48303964531dd90f3cc14d4dbebdb3d4643b",
+    "masks/escola.png": "9274af51e346c24b50b39ba16770991481e42d1ef0ab336a5dcff99a45dc86e5",
+    "masks/formandos.png": "09b8967cd1529030b24487f9a6af637500c134c853f6a7adf9debf64d6f803f6",
+    "masks/mechas.png": "820d42110d134bd6702b75002891fe5c20c174d037439ed079bb3c3f78ddc4dc",
+    "masks/portao.png": "61edc2cc487b655876635958581c734db566785fa63fa35d144e01f43faf2308",
+    "rig/common.h": "da0ddf4183c819f6ea72576f7a377e446d5fb27c149d1e45c7a0d640795fad45",
+    "rig/cut.h": "12717bf29063bb719553223d0bde3a6389972a3384c22b42115efb0d54bfcf36",
+    "rig/eyelids.h": "1cd2213fc1386e70403828158e9ef2ead4c76fdb5b20d07db2e4aed53cafddee",
+    "source/arte.png": "1477717157c2b880ce0469b9d63007758fabcaf39b79485187860f0c564a7797",
+    "source/base.png": "9a71e3a7d7b2ec1b7ef5998ece648ea2231b3cea84cbae771f93518d3bad3850"
+  },
+  "author": "dono do projeto (Akashic-Verao-v2.zip, enviado em 27/12/2026); recortes do cenario: SAM ViT-B + cor",
+  "boxes": {
+    "sky": [
+      0,
+      0,
+      2080,
+      1204
+    ],
+    "school": [
+      520,
+      88,
+      1560,
+      968
+    ],
+    "graduates": [
+      672,
+      488,
+      592,
+      464
+    ],
+    "gate": [
+      0,
+      528,
+      2080,
+      676
+    ],
+    "tree": [
+      232,
+      0,
+      1848,
+      1204
+    ],
+    "hair": [
+      800,
+      640,
+      624,
+      456
+    ],
+    "hero": [
+      896,
+      104,
+      1184,
+      1100
+    ]
+  },
+  "travel_px": {
+    "sky": [
+      1,
+      0.5
+    ],
+    "school": [
+      4,
+      2
+    ],
+    "graduates": [
+      7,
+      3.5
+    ],
+    "gate": [
+      10.5,
+      5
+    ],
+    "tree": [
+      15,
+      7
+    ],
+    "hair": [
+      19,
+      9
+    ],
+    "hero": [
+      19,
+      9
+    ]
+  },
+  "texture_bytes_rgba": 38028416,
+  "neutral_changed_pixels_gt12": 0.055062166962699825,
+  "files": {
+    "depth/effects.png": {
+      "bytes": 296627,
+      "sha256": "00bf2547c94fb812e56e08cac3cfa9c1240706d581f18e4f70c4be694c48a4fd"
+    },
+    "depth/gate-blur.png": {
+      "bytes": 95967,
+      "sha256": "3e6edf7ddde1ce1afebfea48545af09efd889fbf81cfce0fa1804f14d421b7f8"
+    },
+    "depth/gate.png": {
+      "bytes": 1731953,
+      "sha256": "db4820ddb3e66b30b41177e20419b488d633a28281be8c31b9bac8cfe376a812"
+    },
+    "depth/graduates-blur.png": {
+      "bytes": 32395,
+      "sha256": "52eade26caa6e65bc8bc8ffb23fad8659aa37f1e60887f1e88e8f3b59658d613"
+    },
+    "depth/graduates.png": {
+      "bytes": 358042,
+      "sha256": "c31a846c4d0572d037bf2b49e479cdc32dc2c8426efdcb1ebb690020ee00ecc7"
+    },
+    "depth/hair-blur.png": {
+      "bytes": 24181,
+      "sha256": "7433a00f8f4819a84afb27b1479c8af35b07ccb911d303bef2a47412636c42a8"
+    },
+    "depth/hair.png": {
+      "bytes": 226155,
+      "sha256": "5b6877e9be5edf080848c814691f64947752168578633da03ae65629a5dec698"
+    },
+    "depth/hero-blur.png": {
+      "bytes": 102578,
+      "sha256": "c2ed622abb2a2ef581e17aeecaa0dd82d78435499e5062738058ce8d6306c044"
+    },
+    "depth/hero.png": {
+      "bytes": 1810547,
+      "sha256": "8bcbe410db77d53946a94e1258b84cd7f2bf411ea980c7a031c123d1d33ed939"
+    },
+    "depth/layers.properties": {
+      "bytes": 190,
+      "sha256": "117a3c18ba900ad86302e321abe8f2ad4da75e59a98229b1bb7a42e0868bb55f"
+    },
+    "depth/school-blur.png": {
+      "bytes": 110519,
+      "sha256": "9dda6ca81d554caf4cf967e5a3c7464bd80e792269c8139bb5e58cc1f08944c9"
+    },
+    "depth/school.png": {
+      "bytes": 2140419,
+      "sha256": "fdd756e3bb8810c670db09dc70e1a59a644194f5426dd80814939d8dd2fd353c"
+    },
+    "depth/sky-blur.jpg": {
+      "bytes": 15501,
+      "sha256": "76d757c15bea8432839fccf6962b8ab7578afa9f2a8bb940a566fcfa4a22cba8"
+    },
+    "depth/sky.jpg": {
+      "bytes": 264985,
+      "sha256": "6a80e88869337e8199c590f334c493b755d7655d05088943b741890ccb610b98"
+    },
+    "depth/tree-blur.png": {
+      "bytes": 62316,
+      "sha256": "818a482f772e647c37c7bf6e9dc43015ea3ca0a5c2d38a01d9d008777285b112"
+    },
+    "depth/tree.png": {
+      "bytes": 911900,
+      "sha256": "d35a2fd42e2bf90186b503ad85328b9a962308abf5a1b4f64503aac40ec5b350"
+    },
+    "backdrop.jpg": {
+      "bytes": 1082981,
+      "sha256": "bf22d80fd0dcc90af05a895ac7019ba6a7caf853f9fc21c943e299d489f47aa4"
+    },
+    "backdrop-blur.jpg": {
+      "bytes": 80522,
+      "sha256": "8bf8a2ee25e2b6573970291c5786462fe5b58cae1fce30825ca5cff25e3121bc"
+    }
+  },
+  "visual_gate": "PENDENTE (aprovacao exclusiva do dono)"
+}
