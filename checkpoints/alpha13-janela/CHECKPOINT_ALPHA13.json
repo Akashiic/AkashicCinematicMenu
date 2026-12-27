@@ -1,0 +1,35 @@
+{
+  "checkpoint": "ACM-ALPHA13-JANELA-2026-12-27",
+  "version": "0.7.0-alpha.13",
+  "parent": {
+    "version": "0.7.0-alpha.12",
+    "jar_sha256": "b0c4f85af51d8436e62aa350b038dc6c6cda94b44506a61f5f38257812202f2f"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__CI_PENDING__NOT_RUN_IN_GAME",
+  "requested_by": "dono, 27/12/2026",
+  "gates": [
+    {
+      "gate": "run_core_gates.py e demais suites (13)",
+      "result": "PASSOU",
+      "evidence": "evidence/janela-ngzero/test-suites.log"
+    },
+    {
+      "gate": "titulo e icone em janela real do LWJGL (Linux/Xvfb), sem Minecraft",
+      "result": "PASSOU",
+      "evidence": "evidence/janela-ngzero/window-probe.log"
+    },
+    {
+      "gate": "compilacao completa / sonda do transformer",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "runtime no modpack isolado (Windows)",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "aprovacao visual do dono",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+}

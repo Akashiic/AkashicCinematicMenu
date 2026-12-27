@@ -1,0 +1,18 @@
+Janela real do LWJGL 2.9.1 em Xvfb (Linux), sem Minecraft. Lido de volta com xprop. O 256 px nao aparece porque o xprop corta a saida em 500000 bytes.
+[AkashicCinematic] Window title and icon applied
+== aplicado
+xwininfo: Window id: 0x400002 "NGZERO 26.?.?"
+WM_NAME(STRING) = "NGZERO 26.?.?"
+Icon (16 x 16) Icon (20 x 20) Icon (24 x 24) Icon (32 x 32) Icon (40 x 40) Icon (48 x 48) Icon (64 x 64) Icon (128 x 128) 
+21184
+== depois de outro mod trocar
+xwininfo: Window id: 0x400002 "NGZERO 26.?.?"
+WM_NAME(STRING) = "NGZERO 26.?.?"
+Icon (16 x 16) Icon (20 x 20) Icon (24 x 24) Icon (32 x 32) Icon (40 x 40) Icon (48 x 48) Icon (64 x 64) Icon (128 x 128) 
+21184
+== depois de mudar o modo da janela
+xwininfo: Window id: 0x40000b "NGZERO 26.?.?"
+WM_NAME(STRING) = "NGZERO 26.?.?"
+Icon (16 x 16) Icon (20 x 20) Icon (24 x 24) Icon (32 x 32) Icon (40 x 40) Icon (48 x 48) Icon (64 x 64) Icon (128 x 128) 
+21184
+GL_ERROR=0

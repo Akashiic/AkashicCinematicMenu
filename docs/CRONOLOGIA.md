@@ -226,6 +226,10 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 * O dono envia `Akashic-Verao-v2.zip` (cena sem a personagem, personagem recortada, piscada e o rig em C++ da animação) e pede algo "mais evoluído e animado", com paralaxe e a escola em camada própria. [DOC]
 * O rig dele vira malha desenhada pelo mod em tempo real; o cenário é separado em cinco profundidades, mais duas da Hu Tao (mechas e corpo). Os vídeos do pacote serviram só de referência.
 
+### Fase 19 — 0.7.0-alpha.13: janela NGZERO (27/12/2026)
+
+* O dono pede o título "NGZERO 26.?.?" e um ícone da Hu Tao na janela do jogo, no lugar de "Minecraft 1.7.10". [DOC]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

@@ -11,6 +11,7 @@ public final class EarlyWindowHooks {
     private EarlyWindowHooks(){}
     @SuppressWarnings("try") public static void graphicsReady(){
         if(attempted||Boolean.getBoolean("akashic.cinematic.disabled")||Boolean.getBoolean("akashic.cinematic.disableSplash"))return;
+        WindowBranding.apply();
         attempted=true;startedNanos=System.nanoTime();long epoch=System.currentTimeMillis();
         System.out.println("[AkashicCinematic] EARLY_GRAPHICS_READY epoch="+epoch);
         if(!Display.isCreated()){failed=true;return;}

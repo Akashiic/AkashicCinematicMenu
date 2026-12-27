@@ -3,6 +3,11 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.13] — 2026-12-27 — *Janela NGZERO* (candidata)
+- Pedido do dono: a janela do jogo passa de "Minecraft 1.7.10" para **"NGZERO 26.?.?"** (texto literal), com ícone da **Hu Tao** em 9 tamanhos (16 a 256 px), feito da arte dele (`tools/build_window_icon.py`).
+- Aplicado logo depois que a janela é criada e conferido ao abrir o menu, caso outro mod troque o título. Se falhar, fica o original. `-Dakashic.cinematic.disabled=true` desliga.
+- Status: núcleo e 13 suítes PASSOU; janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO; aprovação visual do dono pendente.**
+
 ## [0.7.0-alpha.12] — 2026-12-27 — N14 *Verão v2: cena animada* (candidata)
 - Pedido do dono: usar os assets dele (`Akashic-Verao-v2.zip`) para um fundo animado, com paralaxe melhor e **a escola atrás da Hu Tao em camada própria**.
 - Paralaxe em **7 camadas** (antes 3): céu e mar, escola, formandos com os capelos, portão com o jardim, árvore, mechas e Hu Tao. O que cada uma escondia foi reconstruído. Aproximação fixa de 2 %, para a margem nunca aparecer.
