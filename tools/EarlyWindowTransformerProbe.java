@@ -26,6 +26,8 @@ public final class EarlyWindowTransformerProbe {
         byte[] once=run(in);List<String> c=calls(once);
         int brand=find(c,MOD+"WindowBranding.beforeWindow"),ready=find(c,MOD+"EarlyWindowHooks.graphicsReady");
         check(ready>0&&(c.get(ready-1).endsWith("OpenGlHelper.func_77474_a")||c.get(ready-1).endsWith("OpenGlHelper.initializeTextures")),"graphicsReady right after OpenGlHelper");
+        int limit=find(c,MOD+"MenuFrameRate.vanilla");
+        check(limit>=0&&(c.get(limit).startsWith("func_90020_K|")||c.get(limit).startsWith("getLimitFramerate|")),"30 FPS menu limit routed through MenuFrameRate");
         if(forge){
             check(brand>0&&c.get(brand+1).endsWith("|net/minecraftforge/client/ForgeHooksClient.createDisplay"),"title/icon right before the window is created");
             check(brand<ready,"title/icon before graphicsReady");

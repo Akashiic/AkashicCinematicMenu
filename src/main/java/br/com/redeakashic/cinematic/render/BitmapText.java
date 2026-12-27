@@ -8,7 +8,7 @@ final class BitmapText implements AutoCloseable {
     BitmapText(String name){
         Properties p=NativeLayout.properties(name+".properties");size=Double.parseDouble(p.getProperty("size"));
         for(int i=32;i<256;i++)advance[i]=Double.parseDouble(p.getProperty(Integer.toString(i)));
-        atlas=new NativeTexture(name+".png");
+        atlas=NativeTexture.of(name+".png",0);
     }
     private int glyph(char c){return c>=32&&c<=255?c:'?';}
     private double width(String s,double factor){double r=0;for(int i=0;i<s.length();i++)r+=advance[glyph(s.charAt(i))]*factor;return r;}

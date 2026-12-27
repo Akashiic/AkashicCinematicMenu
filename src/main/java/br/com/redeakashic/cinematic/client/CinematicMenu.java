@@ -36,6 +36,7 @@ public final class CinematicMenu extends GuiScreen {
     public void func_73863_a(int mx, int my, float partialTicks) {
         int w=Display.getWidth(),h=Display.getHeight(); if(w<160||h<120)return;
         try {
+            MenuPreload.frame(field_146297_k);
             double dt=clock.tick(Display.isActive());visitAge+=dt;
             if(!Display.isActive())flow.escape();
             flow.advance(dt);

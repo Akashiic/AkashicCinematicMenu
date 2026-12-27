@@ -16,7 +16,7 @@ Leia primeiro: `docs/HANDOFF.md`, `docs/OPEN-ISSUES.md`, `docs/CRONOLOGIA.md`.
 
 ## Fluxo de trabalho
 * **Nunca chame `Display.setIcon` com a janela aberta** (nem `setTitle` durante o splash): no pack do dono (lwjgl3ify, Windows) o jogo trava em tela preta (OI-25). Título e ícone só em `WindowBranding.beforeWindow`.
-* Partir de `main` (= 0.7.0-alpha.16 em código; último JAR publicado em Release: 0.7.0-alpha.4). Nova candidata ⇒ nova versão (`0.7.0-alpha.17`…), **nunca** sobrescrever artefato/hash existente — confira `docs/LINEAGE.md` **e os outros branches** antes de escolher o número.
+* Partir de `main` (= 0.7.0-alpha.17 em código; último JAR publicado em Release: 0.7.0-alpha.4). Nova candidata ⇒ nova versão (`0.7.0-alpha.18`…), **nunca** sobrescrever artefato/hash existente — confira `docs/LINEAGE.md` **e os outros branches** antes de escolher o número.
 * Atualizar: `src/`, `docs/CHANGELOG.md`, `docs/LINEAGE.md` (hash novo), `docs/CRONOLOGIA.md` (fase nova), `docs/OPEN-ISSUES.md`, e criar um `CHECKPOINT_*.json` novo (não sobrescrever os antigos).
 * Antes do PR: `python tools/repo/run_core_gates.py` e preencher o checklist de `.github/PULL_REQUEST_TEMPLATE.md` com **PASSOU / FALHOU / NÃO EXECUTADO** — nunca omita o que não rodou.
 * Mensagens de commit em português; marque fatos novos com [DOC]/[JAR]/[LOG]/[INF].

@@ -35,7 +35,7 @@ public final class SecondaryScreenTheme {
         try(RawScope scope=new RawScope(w,h)){
             if(renderer==null)renderer=new SecondaryFrameRenderer();
             String section=SecondaryScreenPolicy.label(screen.getClass().getName());
-            renderer.draw(w,h,section);frames++;lastSection=section;return true;
+            renderer.draw(w,h,section);MenuPreload.frame(mc);frames++;lastSection=section;return true;
         }catch(RuntimeException|LinkageError ex){
             System.err.println("[AkashicCinematic] Secondary theme background fallback: "+ex);
             release();return false;

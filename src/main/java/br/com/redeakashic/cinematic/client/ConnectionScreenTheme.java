@@ -61,7 +61,7 @@ public final class ConnectionScreenTheme {
                     centered(mc,button.field_146126_j,x+bw/2,by+(bh-8)/2,button.field_146124_l?NativeVisuals.IVORY:NativeVisuals.DISABLED);
                 }
             }
-            event.setCanceled(true);drawn++;
+            MenuPreload.frame(mc);event.setCanceled(true);drawn++;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError ex){failed=true;log.warn("Connection theme unavailable; native rendering preserved.",ex);dispose();}
     }
     /** The server actually being joined (Jogar or the Multiplayer list both set it), never a hardcoded address. */

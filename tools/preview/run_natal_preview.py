@@ -12,7 +12,7 @@ R = Path(__file__).resolve().parents[2]
 J = R / 'src/main/java/br/com/redeakashic/cinematic'
 out_classes = R / 'build/preview-classes'
 dest = Path(sys.argv[1]) if len(sys.argv) > 1 else R / 'build/preview-natal'
-render = ['NativeVisuals', 'BackdropRenderer', 'SceneLayer', 'HeroEffects', 'NativeLayout', 'NativeTexture', 'UiTypography', 'HeroButton', 'SecondaryFrameRenderer']
+render = ['NativeVisuals', 'BackdropRenderer', 'SceneLayer', 'HeroEffects', 'NativeLayout', 'NativeTexture', 'Quads', 'UiTypography', 'HeroButton', 'SecondaryFrameRenderer']
 files = [J / 'render' / f'{n}.java' for n in render] + sorted((J / 'core').glob('*.java'))
 files += sorted((R / 'tools/preview/stubs').rglob('*.java')) + [R / 'tools/preview/NatalPreview.java']
 out_classes.mkdir(parents=True, exist_ok=True)

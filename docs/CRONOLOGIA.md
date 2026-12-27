@@ -243,6 +243,11 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 * O dono relata tela preta com a alpha.15 e envia os logs; a *Client thread* para exatamente onde o mod trocava o ícone da janela. [LOG]
 * Título e ícone passam a ser entregues antes de a janela existir (OI-25). A trava não foi reproduzida fora do computador do dono. [DOC]
 
+### Fase 23 — 0.7.0-alpha.17: menu fluido (27/12/2026)
+
+* O dono relata queda de FPS na passagem do loading para o menu e pede para melhorar o desempenho. [DOC]
+* Três causas: imagens lidas no primeiro quadro, limite de 30 FPS do Minecraft e do Angelica fora de um mundo, e uma chamada de desenho por letra. As três foram tratadas (OI-26), sem mudar a imagem. FPS no computador do dono não medido. [DOC]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

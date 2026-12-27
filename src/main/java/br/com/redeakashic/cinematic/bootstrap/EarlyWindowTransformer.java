@@ -3,8 +3,8 @@ import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 /**
- * Two independent, fail-open splices in Minecraft: title/icon right before Forge creates the window, and the first frame
- * once graphics are ready, before FML creates the progress renderer.
+ * Independent, fail-open splices in Minecraft: title/icon right before Forge creates the window, and the first frame
+ * once graphics are ready, before FML creates the progress renderer. The menu frame limit is in FrameRateTransformer.
  */
 public final class EarlyWindowTransformer implements IClassTransformer {
     private static final String TARGET="net.minecraft.client.Minecraft";
@@ -15,7 +15,7 @@ public final class EarlyWindowTransformer implements IClassTransformer {
         if(Boolean.getBoolean("akashic.cinematic.disabled"))return input;
         try{
             ClassNode node=new ClassNode();new ClassReader(input).accept(node,0);
-            boolean changed=spliceBranding(node);
+            boolean changed=spliceBranding(node);changed|=FrameRateTransformer.spliceVanilla(node);
             if(!Boolean.getBoolean("akashic.cinematic.disableSplash"))changed|=spliceGraphicsReady(node);
             if(!changed)return input;
             ClassWriter out=new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(out);

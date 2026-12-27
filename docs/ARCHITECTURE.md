@@ -15,7 +15,7 @@ Identidade visual: **Santuário** (menu) e **O Despertar** (overlay do splash), 
 
 | Pacote | Papel | Observação |
 |---|---|---|
-| `bootstrap` | `CinematicLoadingPlugin`, 4 `IClassTransformer`, `EarlyWindowHooks`, `SplashHooks`, `WindowBranding` (título e ícone da janela) | **excluído** dos transformers (`TransformerExclusions`). Roda no classloader do LaunchWrapper. |
+| `bootstrap` | `CinematicLoadingPlugin`, 5 `IClassTransformer`, `EarlyWindowHooks`, `SplashHooks`, `WindowBranding` (título e ícone da janela) | **excluído** dos transformers (`TransformerExclusions`). Roda no classloader do LaunchWrapper. |
 | `client` | `ClientProxy`, `MenuHook`, `CinematicMenu`, `MenuConfig`, `MenuBgm(+Settings)`, `UiAudio`, `MixerLink` (+ `MixerChannels`, a única classe que referencia o AkashicMixer), `TransitionTheme`, `SecondaryScreenTheme`, `ConnectionScreenTheme`, `ConnectionCancellationGuard`, `BogoWarningCompat`, `LateBogoNoticeGate`, `ScenePainter`, `RenderScope` | lógica dependente de Minecraft/Forge |
 | `core` | Lógica **pura** (sem Minecraft): `MenuFlow`, `MenuLayout`, `PixelLayout`, `CoverFit`, `Tween/Easing/CubicBezier/DampedAxis/DepthCamera`, `HeroButtonState`, `ScreenPolicy`, `SecondaryScreenPolicy`, `ServerTarget`, `BgmPlayback`, `BgmFrontendPolicy`, `MusicFade`, `MenuMusicPolicy`, `MenuSoundGate`, `MenuVolumeSource`, `UiCueGate`, `VorbisHeader`, `ConnectionWatchPolicy`, `BogoNoticePolicy`, `LoadState`, `BootSnapshot`, `Viewport`, `Numbers` | testável com `javac` + JRE puros — é onde ficam os 17.489 + milhares de asserções |
 | `render` | OpenGL 1.x/2.x via LWJGL 2: `NativeVisuals`, `NativeTexture`, `NativeLayout`, `BackdropRenderer`, `BitmapText`, `UiTypography`, `HeroButton`, `SecondaryFrameRenderer`, **`RawScope`** | **NÃO** está excluído dos transformers: o **Angelica** reescreve estas chamadas GL (de propósito — ver §6) |
@@ -28,6 +28,8 @@ Cada um confere âncoras **exatas** (contagem, descritor, nome SRG *ou* MCP); se
 |---|---|---|---|
 | `EarlyWindowTransformer` | `net.minecraft.client.Minecraft` | logo antes de `ForgeHooksClient.createDisplay()` (1 âncora) | `WindowBranding.beforeWindow()` — título e ícone, sempre antes de a janela existir (OI-25) |
 | `EarlyWindowTransformer` | `net.minecraft.client.Minecraft` | logo após `OpenGlHelper.initializeTextures()` (1 âncora) | `EarlyWindowHooks.graphicsReady()` — primeiro quadro "Preparando o ambiente" |
+| `EarlyWindowTransformer` | `Minecraft.getLimitFramerate()` | depois da única constante 30 | `MenuFrameRate.vanilla()` — limite do jogador nas nossas telas, fora de um mundo |
+| `FrameRateTransformer` | `FpsReducer.effectiveCap(IZ)I` do Angelica | início do método | `MenuFrameRate.userLimit / capped` — idem; as reduções por inatividade e janela sem foco continuam |
 | `SplashTransformer` | `cpw.mods.fml.client.SplashProgress$3` (`run`) | antes do `mutex`, no lugar do único `Display.update()`, antes do 2º `clearGL` | `SplashHooks.frame / present / finish` — overlay "O Despertar" sem substituir o loop/mutex do Forge |
 | `LoadingThemeTransformer` | `AetherLoadingScreen`, `LoadingScreenRenderer`, `GuiDownloadTerrain` | depois do desenho do fundo de terra | só o **fundo** (`TransitionTheme`); progresso/dicas/rede intactos |
 | `SecondaryThemeTransformer` | `GuiScreen.drawWorldBackground`, `GuiButton.drawButton`, `GuiSlot` | cabeçalho do método / troca de `GETSTATIC` | pele de fundo, botões (`widgets_forbidden.png`) e listas (`list_surface.png`) — **nenhuma ação é reimplementada** |

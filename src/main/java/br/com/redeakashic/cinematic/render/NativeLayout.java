@@ -8,6 +8,7 @@ public final class NativeLayout {
     public final String profile;public int width,height,sidebar;public PixelLayout pixels;
     public NativeLayout(String profile){this.profile=profile;resize(1366,768);}
     public void resize(int w,int h){if(pixels!=null&&w==width&&h==height)return;pixels=new PixelLayout(w,h);width=w;height=h;sidebar=pixels.sidebar;}
+    NativeLayout at(int w,int h){resize(w,h);return this;}
     public static String choose(int w,int h){if(w<1||h<1)throw new IllegalArgumentException("dimensions");return "responsive";}
     public double scale(int w,int h){return 1;}
     public double localX(double x,int w,int h){return x;}
