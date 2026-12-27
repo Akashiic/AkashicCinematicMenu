@@ -3,6 +3,11 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.15] — 2026-12-27 — *Ícone minimalista* (candidata)
+- O dono não gostou do ícone com o rosto da Hu Tao (alpha.13) e pediu um mais minimalista. Entre três desenhos, escolheu o **fantasminha de chapéu**, em cores chapadas.
+- Fonte vetorial em `docs/design/icone-janela/fantasma.svg`; `tools/build_window_icon.py` gera os 9 tamanhos. Nenhuma mudança de código.
+- Status: teste do ícone e janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO.**
+
 ## [0.7.0-alpha.14] — 2026-12-27 — *BGM NGZERO* (candidata)
 - **BGM do menu trocada** pela faixa enviada pelo dono (146,34 s, `99440d2d…`), convertida de MP3 para Ogg/Vorbis. O volume medido (-12,3 LUFS) é praticamente o da anterior (-12,5). O silêncio de 0,1 s de cada ponta saiu, para a repetição emendar melhor.
 - Nenhuma mudança de código: entrada, saída, repetição e controle de volume são os mesmos.

@@ -11,9 +11,9 @@ public final class WindowIdentityTests {
             int n=sizes[i];ByteBuffer b=icons[i];
             check(b.isDirect()&&b.position()==0&&b.remaining()==n*n*4,"buffer "+n);
             check((b.get(3)&255)<128,"rounded corner "+n);
-            int c=(n/2*n+n/2)*4,face=n/2*n*4+(n*2/5)*4;
+            int c=(n/2*n+n/2)*4,side=(n/2*n+n/16)*4;
             check((b.get(c+3)&255)==255,"opaque centre "+n);
-            check((b.get(face)&255)>(b.get(face+2)&255),"RGBA order: skin and hair are redder than blue "+n);
+            check((b.get(side)&255)>(b.get(side+2)&255)+99,"RGBA order: red background "+n);
         }
         System.out.println("RESULT window_identity_checks="+checks+" failures="+failures);
         if(failures>0)System.exit(1);

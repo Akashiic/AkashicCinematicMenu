@@ -1,0 +1,35 @@
+{
+  "checkpoint": "ACM-ALPHA15-ICONE-2026-12-27",
+  "version": "0.7.0-alpha.15",
+  "parent": {
+    "version": "0.7.0-alpha.14",
+    "jar_sha256": "43d8d1186f8118116037c124e2c6b105be6a1069050c575637b1b49fd7f3f625"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__CI_PENDING__NOT_RUN_IN_GAME",
+  "requested_by": "dono, 27/12/2026 (desenho escolhido entre tres opcoes)",
+  "gates": [
+    {
+      "gate": "WindowIdentityTests e nucleo",
+      "result": "PASSOU",
+      "evidence": "evidence/icone-fantasma/window-probe.log"
+    },
+    {
+      "gate": "titulo e icone em janela real do LWJGL (Linux/Xvfb), sem Minecraft",
+      "result": "PASSOU",
+      "evidence": "evidence/icone-fantasma/window-probe.log"
+    },
+    {
+      "gate": "compilacao completa / sonda do transformer",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "runtime no modpack isolado (Windows)",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "aprovacao do dono no jogo",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+}

@@ -234,6 +234,10 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 
 * O dono envia a BGM nova (MP3, 146,5 s) e pede a troca. Convertida para Ogg/Vorbis (`99440d2d…`) e conferida no decodificador do jogo. [DOC]
 
+### Fase 21 — 0.7.0-alpha.15: ícone minimalista (27/12/2026)
+
+* O dono recusa o ícone com o rosto da Hu Tao, pede um mais minimalista e escolhe o fantasminha de chapéu entre três opções. [DOC]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)
