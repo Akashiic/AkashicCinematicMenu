@@ -6,6 +6,7 @@ Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md
 ## [0.7.0-alpha.15] — 2026-12-27 — *Ícone minimalista* (candidata)
 - O dono não gostou do ícone com o rosto da Hu Tao (alpha.13) e pediu um mais minimalista. Entre três desenhos, escolheu o **fantasminha de chapéu**, em cores chapadas.
 - Fonte vetorial em `docs/design/icone-janela/fantasma.svg`; `tools/build_window_icon.py` gera os 9 tamanhos. Nenhuma mudança de código.
+- JAR (CI): 19.880.695 bytes, SHA-256 `6142336a98a1633317bf3296d3706643c35e14d2eab0949a7320f42bfa024a0a`.
 - Status: teste do ícone e janela real do LWJGL no Linux PASSOU; **Windows e jogo NÃO EXECUTADO.**
 
 ## [0.7.0-alpha.14] — 2026-12-27 — *BGM NGZERO* (candidata)
