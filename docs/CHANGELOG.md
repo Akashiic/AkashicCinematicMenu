@@ -10,6 +10,7 @@ Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md
 - Cenário vivo: capelos sobem e giram, a turma pula, palmeiras, faixas, flores e folhas balançam, nuvens derivam, o lampião pulsa.
 - Opção nova `motion.animatedScene` (padrão ligada). F7 / movimento reduzido e falha de textura continuam na arte parada.
 - Ferramentas: `tools/segment_verao_v2.py`, `tools/build_verao_v2_layers.py`, `tools/verao_cels.cpp`. Teste novo: `SceneTests`. Detalhes: `docs/design/N14-verao-v2/README.md`.
+- JAR (CI): 20.584.991 bytes, SHA-256 `b0c4f85af51d8436e62aa350b038dc6c6cda94b44506a61f5f38257812202f2f`.
 - Status: núcleo e 12 suítes PASSOU; amostras pelo código real; sonda gráfica em OpenGL real por software (Mesa) PASSOU; **não rodou no jogo; aprovação visual do dono pendente.**
 
 ## [0.7.0-alpha.11] — 2026-12-27 — N13 *Edição de Verão / Neon Genesis Zero* (candidata)

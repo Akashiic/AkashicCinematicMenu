@@ -5,7 +5,7 @@
     "version": "0.7.0-alpha.11",
     "jar_sha256": "37b21d69200cab29d50e8bb671250c1cee84e8bea2357f13ea3d5774f8e72dc0"
   },
-  "status": "IMPLEMENTED__CORE_TESTED__CI_PENDING__NOT_RUN_IN_GAME",
+  "status": "IMPLEMENTED__CORE_TESTED__CI_BUILT__NOT_RUN_IN_GAME",
   "source_art_sha256": {
     "arte.png": "1477717157c2b880ce0469b9d63007758fabcaf39b79485187860f0c564a7797",
     "base.png": "9a71e3a7d7b2ec1b7ef5998ece648ea2231b3cea84cbae771f93518d3bad3850"
@@ -29,7 +29,8 @@
     },
     {
       "gate": "compilacao completa / sonda do transformer",
-      "result": "NAO EXECUTADO"
+      "result": "PASSOU",
+      "evidence": "https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52055549159"
     },
     {
       "gate": "runtime no modpack isolado / FPS",
@@ -40,5 +41,8 @@
       "result": "PENDENTE"
     }
   ],
-  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)",
+  "jar_sha256": "b0c4f85af51d8436e62aa350b038dc6c6cda94b44506a61f5f38257812202f2f",
+  "jar_bytes": 20584991,
+  "jar_note": "build-jar https://github.com/Akashiic/AkashicCinematicMenu/actions/runs/52055549159 (commit 868b651; SHA-256 e tamanho lidos do registro do artifact no GitHub)"
 }
