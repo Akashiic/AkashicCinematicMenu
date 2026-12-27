@@ -1,0 +1,39 @@
+{
+  "checkpoint": "ACM-ALPHA16-TELA-PRETA-2026-12-27",
+  "version": "0.7.0-alpha.16",
+  "parent": {
+    "version": "0.7.0-alpha.15",
+    "jar_sha256": "6142336a98a1633317bf3296d3706643c35e14d2eab0949a7320f42bfa024a0a"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__NOT_RUN_IN_GAME",
+  "requested_by": "dono, 27/12/2026 (relato de tela preta com logs)",
+  "gates": [
+    {
+      "gate": "13 suites do nucleo",
+      "result": "PASSOU"
+    },
+    {
+      "gate": "titulo e icone antes da janela, LWJGL 2.9.1 real (Linux/Xvfb), sem Minecraft",
+      "result": "PASSOU",
+      "evidence": "evidence/tela-preta/window-probe.log"
+    },
+    {
+      "gate": "compilacao completa / sondas dos transformers",
+      "result": "PENDENTE"
+    },
+    {
+      "gate": "reproducao da trava (Windows/lwjgl3ify)",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "runtime no modpack (Windows)",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "confirmacao do dono",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)",
+  "jar_sha256": null
+}

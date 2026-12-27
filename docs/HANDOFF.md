@@ -6,7 +6,9 @@
 
 **0.7.0-alpha.4** (SHA-256 `7dbf5177c4e26edea3c0d5caceafac6d4ec013eee6d543d2dbe80066d4c0fb4a`, 81 classes) está **compilada, reproduzível e testada em escopo dirigido no modpack completo (exit=0)**, mas a **aprovação visual/sonora do dono ainda está PENDENTE**, não há "liberação geral" e há um problema conhecido de coexistência com o Angelica (OI-01).
 
-> **Atualização 27/12/2026:** `src/` contém a **0.7.0-alpha.15** = alpha.12 (Edição de Verão animada em 7 camadas, Neon Genesis Zero; OI-23, OI-24) com o título "NGZERO 26.?.?" e um ícone próprio na janela do jogo (alpha.13; fantasminha de chapéu desde a alpha.15) e a BGM nova do dono (alpha.14).
+> **Atualização 27/12/2026 (correção):** `src/` contém a **0.7.0-alpha.16** = alpha.15 sem a tela preta ao abrir (OI-25). **Não use alpha.13, 14 e 15 com o lwjgl3ify no Windows.**
+>
+> **Atualização 27/12/2026:** a **0.7.0-alpha.15** = alpha.12 (Edição de Verão animada em 7 camadas, Neon Genesis Zero; OI-23, OI-24) com o título "NGZERO 26.?.?" e um ícone próprio na janela do jogo (alpha.13; fantasminha de chapéu desde a alpha.15) e a BGM nova do dono (alpha.14).
 >
 > **Atualização 17/11/2026 (noite, 2):** a **0.7.0-alpha.10** = alpha.9 com o Jogar em `br2.xmxcloud.net:10542`.
 >

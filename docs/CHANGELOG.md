@@ -3,6 +3,13 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.16] — 2026-12-27 — *Correção da tela preta* (candidata)
+- **Corrige o jogo travado em tela preta ao abrir** (relato do dono com a alpha.15; atinge alpha.13, 14 e 15). O mod trocava o ícone com a janela já aberta; com o lwjgl3ify no Windows essa chamada nunca retorna (OI-25).
+- Título e ícone agora são entregues **antes** de a janela ser criada, como o próprio Minecraft faz. Nada mexe neles depois.
+- Se outro mod trocar o título mais tarde, o dele fica (antes o nosso era reaplicado ao abrir o menu).
+- Sonda nova na CI: posição dos ganchos na classe `Minecraft` real e trava contra `Display.setIcon` fora desse ponto.
+- Status: núcleo, 13 suítes e janela real do LWJGL 2 no Linux PASSOU; **Windows com lwjgl3ify e jogo NÃO EXECUTADO** (a trava não foi reproduzida aqui; a causa vem do log e do código).
+
 ## [0.7.0-alpha.15] — 2026-12-27 — *Ícone minimalista* (candidata)
 - O dono não gostou do ícone com o rosto da Hu Tao (alpha.13) e pediu um mais minimalista. Entre três desenhos, escolheu o **fantasminha de chapéu**, em cores chapadas.
 - Fonte vetorial em `docs/design/icone-janela/fantasma.svg`; `tools/build_window_icon.py` gera os 9 tamanhos. Nenhuma mudança de código.
