@@ -5,6 +5,10 @@ public final class SecondaryFrameRenderer implements AutoCloseable {
     private final UiTypography type=new UiTypography();
     public static int draws;
     public void draw(int w,int h,String section){
+        boolean batch=Quads.start();
+        try{drawFrame(w,h,section);}finally{if(batch)Quads.finish();}
+    }
+    private void drawFrame(int w,int h,String section){
         if(w<160||h<120)throw new IllegalArgumentException("surface");
         if(backdrop==null)backdrop=new BackdropRenderer();
         backdrop.draw(w,h,1);

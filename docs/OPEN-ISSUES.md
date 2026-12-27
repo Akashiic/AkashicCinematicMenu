@@ -115,3 +115,11 @@ O dono escreveu "Funcionou essa versão" depois de baixar o JAR **0.7.0-alpha.7*
 * **[INF]** Essa espera sem fim é a causa. Não foi reproduzida: o ambiente do agente não tem Windows e o Wine não executou nele.
 * **Correção:** `WindowBranding.beforeWindow()` antes de `ForgeHooksClient.createDisplay()`; nenhuma chamada depois.
 * **Fechar quando:** o dono confirmar que a alpha.16 abre no pack, com o título e o ícone certos. O log deve trazer `Window title and icon ready before the window opens` e depois `EARLY_GRAPHICS_READY`.
+
+### OI-26 — Queda de FPS do loading para o menu (corrigida na alpha.17, falta confirmar no pack)
+* **Relato do dono (27/12/2026):** ao sair do loading para o menu o FPS cai e fica instável.
+* **Medido (Linux, sem Minecraft):** o primeiro quadro do menu levava mais de 1 s lendo cerca de 25 imagens, e cada volta ao menu repetia cerca de meio segundo ou mais. O menu usava 524 `glBegin/glEnd` por quadro. Ver `evidence/fps-menu/medicoes.log`.
+* **[DOC]** `Minecraft.getLimitFramerate()` devolve 30 fora de um mundo; o `FpsReducer` do Angelica aplica o mesmo 30 por padrão (`limitMenuFrameRate`). O loading roda a até 100.
+* **Correção:** `MenuAssets`/`MenuPreload` (carga no `FMLLoadCompleteEvent`), `NativeTexture.of` (reaproveita), `Quads` (agrupa) e `MenuFrameRate` (limite).
+* **Limites:** outros mods ainda podem pesar nos primeiros segundos. A sonda da CI usa uma classe com a assinatura do Angelica; a classe real foi conferida só localmente.
+* **Fechar quando:** o dono confirmar no pack. O log deve trazer `Menu preloaded during loading in … ms` e `Menu frame limit hook installed in Angelica`.

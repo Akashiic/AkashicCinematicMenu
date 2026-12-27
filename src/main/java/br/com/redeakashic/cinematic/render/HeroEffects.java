@@ -3,11 +3,12 @@ import br.com.redeakashic.cinematic.core.*;
 import org.lwjgl.opengl.GL11;
 /** Piscada, brilho dos olhos e dos oculos, gotas de suor e a luz do lampiao: recortes de um atlas pequeno, presos ao movimento da cena. */
 final class HeroEffects implements AutoCloseable {
+    static final String FILE="depth/effects.png";
     private static final int W=1152,H=384,CELL_W=288,CELL_H=160,EYES_X=1383,EYES_Y=291,STEP=16,STAGES=7;
     private static final double[] SHUT={.23,.36,.5,.63,.76,.89,1};
     /** Centro das gotas, dos olhos e dos pontos de brilho, em px da arte (1672). */
     private static final double[][] DROPS={{1357,405},{1326,213},{1347,235}},EYES={{1219.75,335.5},{1326.5,294.5}},LENSES={{1173,134,26},{1276,107,31}},SPARKS={{1377,188,3.1},{1340,667,1.2},{1450,705,2.2}};
-    private final NativeTexture atlas=new NativeTexture("depth/effects.png");
+    private final NativeTexture atlas=NativeTexture.of(FILE,0);
     private final SceneMotion.Mesh lids,drops,eyes,lenses,sparks;private final double[] lx,ly;
     HeroEffects(){
         if(atlas.width!=W||atlas.height!=H){atlas.close();throw new IllegalStateException("Effects atlas dimensions");}
@@ -46,9 +47,9 @@ final class HeroEffects implements AutoCloseable {
     }
     private void lids(DepthCamera camera,int stage,double alpha){
         int columns=CELL_W/STEP,rows=CELL_H/STEP;double u=stage%4*CELL_W-EYES_X,v=stage/4*CELL_H-EYES_Y;
-        atlas.bind(alpha,0xFFFFFF);GL11.glBegin(GL11.GL_QUADS);
+        atlas.begin(alpha,0xFFFFFF);
         for(int r=0;r<rows;r++)for(int c=0;c<columns;c++){int i=r*(columns+1)+c;lid(camera,i,u,v,stage);lid(camera,i+1,u,v,stage);lid(camera,i+columns+2,u,v,stage);lid(camera,i+columns+1,u,v,stage);}
-        GL11.glEnd();
+        Quads.end();
     }
     private void lid(DepthCamera camera,int i,double u,double v,int stage){
         // Nunca amostra a celula vizinha do atlas.
@@ -59,9 +60,9 @@ final class HeroEffects implements AutoCloseable {
     private void sprite(DepthCamera camera,SceneLayers layer,double x,double y,double w,double h,double turn,int cellX,int rgb,double alpha){
         if(alpha<=.004)return;
         double cx=screenX(camera,layer,x),cy=screenY(camera,layer,y),s=camera.scale()/2,c=Math.cos(turn),d=Math.sin(turn);
-        atlas.bind(alpha,rgb);GL11.glBegin(GL11.GL_QUADS);
+        atlas.begin(alpha,rgb);
         for(int i=0;i<4;i++){double ex=(i==1||i==2?1:-1)*w*s,ey=(i>=2?1:-1)*h*s;GL11.glTexCoord2d((cellX+(i==1||i==2?63.5:.5))/W,(320+(i>=2?63.5:.5))/H);GL11.glVertex2d(cx+ex*c-ey*d,cy+ex*d+ey*c);}
-        GL11.glEnd();
+        Quads.end();
     }
     private static double screenX(DepthCamera camera,SceneLayers layer,double x){return camera.screenX(layer,x+DepthCamera.PAD);}
     private static double screenY(DepthCamera camera,SceneLayers layer,double y){return camera.screenY(layer,y+DepthCamera.PAD);}

@@ -1,0 +1,52 @@
+LWJGL 2.9.1 real, Linux/Xvfb, OpenGL por software, 1366x768. Sem Minecraft, sem Angelica, sem lwjgl3ify.
+Os milissegundos servem para comparar antes/depois nesta maquina, nao para prever o FPS do jogo.
+O ganho medido e no primeiro quadro e nas voltas ao menu. Os quadros seguintes nao melhoraram aqui: sem Angelica, agrupar os desenhos quase nao muda o tempo.
+
+== ANTES (main, alpha.16)
+open 0 frame 0: cpu 1807.0 ms, com GPU(software) 1838.9 ms
+open 0 frame 1: cpu 11.1 ms, com GPU(software) 38.4 ms
+open 0 frame 2: cpu 7.4 ms, com GPU(software) 27.3 ms
+open 0 frame 3: cpu 5.6 ms, com GPU(software) 22.2 ms
+open 0 frame 4: cpu 5.3 ms, com GPU(software) 22.8 ms
+open 0 frame 5: cpu 5.4 ms, com GPU(software) 26.1 ms
+open 1 frame 0: cpu 799.5 ms, com GPU(software) 827.4 ms
+open 1 frame 1: cpu 10.7 ms, com GPU(software) 38.4 ms
+open 1 frame 2: cpu 6.3 ms, com GPU(software) 29.4 ms
+open 1 frame 3: cpu 5.1 ms, com GPU(software) 20.7 ms
+open 1 frame 4: cpu 5.4 ms, com GPU(software) 28.2 ms
+open 1 frame 5: cpu 5.1 ms, com GPU(software) 25.6 ms
+open 2 frame 0: cpu 752.6 ms, com GPU(software) 777.7 ms
+open 2 frame 1: cpu 8.2 ms, com GPU(software) 35.7 ms
+open 2 frame 2: cpu 8.0 ms, com GPU(software) 33.9 ms
+open 2 frame 3: cpu 5.0 ms, com GPU(software) 23.0 ms
+open 2 frame 4: cpu 6.3 ms, com GPU(software) 33.0 ms
+open 2 frame 5: cpu 4.5 ms, com GPU(software) 27.4 ms
+
+== DEPOIS (alpha.17, com a carga feita antes)
+preload 1767 ms, mantidas 22
+open 0 frame 0: cpu 106.6 ms, com GPU(software) 152.1 ms
+open 0 frame 1: cpu 12.8 ms, com GPU(software) 55.2 ms
+open 0 frame 2: cpu 9.8 ms, com GPU(software) 50.5 ms
+open 0 frame 3: cpu 6.8 ms, com GPU(software) 50.6 ms
+open 0 frame 4: cpu 11.6 ms, com GPU(software) 37.4 ms
+open 0 frame 5: cpu 7.6 ms, com GPU(software) 34.8 ms
+open 1 frame 0: cpu 19.0 ms, com GPU(software) 61.1 ms
+open 1 frame 1: cpu 9.7 ms, com GPU(software) 46.1 ms
+open 1 frame 2: cpu 11.3 ms, com GPU(software) 42.3 ms
+open 1 frame 3: cpu 6.3 ms, com GPU(software) 25.4 ms
+open 1 frame 4: cpu 7.4 ms, com GPU(software) 25.7 ms
+open 1 frame 5: cpu 7.6 ms, com GPU(software) 26.6 ms
+open 2 frame 0: cpu 22.3 ms, com GPU(software) 51.3 ms
+open 2 frame 1: cpu 7.1 ms, com GPU(software) 36.3 ms
+open 2 frame 2: cpu 7.3 ms, com GPU(software) 32.3 ms
+open 2 frame 3: cpu 5.8 ms, com GPU(software) 27.8 ms
+open 2 frame 4: cpu 6.3 ms, com GPU(software) 27.3 ms
+open 2 frame 5: cpu 5.7 ms, com GPU(software) 25.9 ms
+mantidas apos soltar=0 vivas=0 erro GL=0
+
+== glBegin/glEnd por quadro (contagem com stubs)
+antes: menu 524, loading cerca de 570
+depois: menu 43, loading 17 a 18
+
+== Telas de previa antes/depois: 48 imagens, 0 pixels diferentes
+== Leitura rapida das texturas contra getRGB: 83 imagens, 0 diferencas

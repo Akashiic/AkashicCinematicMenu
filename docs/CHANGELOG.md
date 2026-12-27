@@ -3,6 +3,14 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.17] — 2026-12-27 — *Menu fluido* (candidata)
+- Pedido do dono: corrigir a queda de FPS na passagem do loading para o menu e melhorar o desempenho do menu (OI-26).
+- **Travada na passagem:** as imagens do menu eram lidas no primeiro quadro. Agora são carregadas no fim do loading, como etapa real ("Menu principal"), e ficam guardadas entre as telas; ao entrar em um mundo são liberadas.
+- **Limite de 30 FPS:** o Minecraft e o Angelica seguram qualquer tela fora de um mundo em 30 FPS. Nas telas do mod vale agora o limite do jogador, até a taxa do monitor (60 se desconhecida). Nenhuma opção é alterada.
+- **Menos trabalho por quadro:** 524 chamadas de desenho por quadro viraram 43 no menu, e cerca de 570 viraram 18 no loading. A imagem é idêntica (48 prévias, 0 pixels diferentes).
+- JAR (CI): JAR_LINE
+- Status: medições no Linux em `evidence/fps-menu/medicoes.log`; **FPS no jogo (Windows, Angelica) NÃO EXECUTADO.**
+
 ## [0.7.0-alpha.16] — 2026-12-27 — *Correção da tela preta* (candidata)
 - **Corrige o jogo travado em tela preta ao abrir** (relato do dono com a alpha.15; atinge alpha.13, 14 e 15). O mod trocava o ícone com a janela já aberta; com o lwjgl3ify no Windows essa chamada nunca retorna (OI-25).
 - Título e ícone agora são entregues **antes** de a janela ser criada, como o próprio Minecraft faz. Nada mexe neles depois.

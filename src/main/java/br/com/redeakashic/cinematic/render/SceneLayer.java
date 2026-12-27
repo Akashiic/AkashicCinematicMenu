@@ -6,13 +6,13 @@ final class SceneLayer implements AutoCloseable {
     private final SceneLayers layer;private final NativeTexture art,blur;private final SceneMotion.Mesh mesh;
     private final double[] x,y;private final int[] cells;private int cellCount;
     /** Lado da celula em px da cena: menor onde o movimento e mais fino. */
-    private static int step(SceneLayers layer){
+    static int step(SceneLayers layer){
         switch(layer){case SKY:return 80;case GRADUATES:case HAIR:return 14;case HERO:return 20;default:return 26;}
     }
     SceneLayer(SceneLayers layer){
-        this.layer=layer;int step=step(layer);NativeTexture sharp=new NativeTexture(layer.file,step),soft=null;
+        this.layer=layer;int step=step(layer);NativeTexture sharp=NativeTexture.of(layer.file,step),soft=null;
         try{
-            soft=new NativeTexture(layer.blur);
+            soft=NativeTexture.of(layer.blur,0);
             if(sharp.width!=layer.width||sharp.height!=layer.height||soft.width*SceneLayers.GLASS!=sharp.width||soft.height*SceneLayers.GLASS!=sharp.height)throw new IllegalStateException("Layer dimensions: "+layer);
         }catch(RuntimeException|LinkageError e){sharp.close();if(soft!=null)soft.close();throw e;}
         art=sharp;blur=soft;
@@ -36,9 +36,9 @@ final class SceneLayer implements AutoCloseable {
     void draw(DepthCamera camera,SceneMotion motion,double alpha){
         if(motion!=null)motion.apply(mesh);else{java.util.Arrays.fill(mesh.dx,0);java.util.Arrays.fill(mesh.dy,0);}
         double ox=camera.screenX(layer,layer.x),oy=camera.screenY(layer,layer.y),s=camera.scale();int stride=art.columns+1;
-        art.bind(alpha,0xFFFFFF);GL11.glBegin(GL11.GL_QUADS);
+        art.begin(alpha,0xFFFFFF);
         for(int n=0;n<cellCount;n++){int a=cells[n*2],b=cells[n*2+1];vertex(a,ox,oy,s);vertex(b,ox,oy,s);vertex(b+stride,ox,oy,s);vertex(a+stride,ox,oy,s);}
-        GL11.glEnd();
+        Quads.end();
     }
     /** O vertice fica parado e a coordenada de textura recua: as bordas do quadro nunca abrem. */
     private void vertex(int i,double ox,double oy,double s){GL11.glTexCoord2d((x[i]-mesh.dx[i])/art.width,(y[i]-mesh.dy[i])/art.height);GL11.glVertex2d(ox+x[i]*s,oy+y[i]*s);}

@@ -2,7 +2,8 @@ package br.com.redeakashic.cinematic.render;
 import br.com.redeakashic.cinematic.core.*;
 /** Static splash stays lightweight; the menu acquires the animated depth layers lazily. */
 public final class BackdropRenderer implements AutoCloseable {
-    private final NativeTexture art=new NativeTexture("backdrop.jpg");private NativeTexture blurred;
+    static final String ART="backdrop.jpg",BLUR="backdrop-blur.jpg";
+    private final NativeTexture art=NativeTexture.of(ART,0);private NativeTexture blurred;
     private final SceneLayer[] layers=new SceneLayer[SceneLayers.values().length];private HeroEffects effects;
     private final DepthCamera camera=new DepthCamera();private final SceneMotion motion=new SceneMotion();private boolean ready,failed,layered;
     private double u0,v0,u1=1,v1=1;private int width,height;
@@ -32,7 +33,7 @@ public final class BackdropRenderer implements AutoCloseable {
     }
     public void glass(double x,double y,double w,double h,double a){
         if(layered){for(SceneLayer layer:layers)layer.glass(camera,x,y,w,h,a);return;}
-        if(blurred==null)blurred=new NativeTexture("backdrop-blur.jpg");
+        if(blurred==null)blurred=NativeTexture.of(BLUR,0);
         blurred.draw(x,y,w,h,u0+(u1-u0)*x/width,v0+(v1-v0)*y/height,u0+(u1-u0)*(x+w)/width,v0+(v1-v0)*(y+h)/height,a,0xFFFFFF);
     }
     private void releasePlanes(){

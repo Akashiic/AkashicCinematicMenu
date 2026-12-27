@@ -13,11 +13,19 @@ public final class NativeVisuals implements AutoCloseable {
     public static long menuFrames,startupFrames;public static int lastWidth,lastHeight;
     public NativeVisuals(String profile){layout=new NativeLayout(profile);}
     public void prepareMenu(){if(backdrop==null)backdrop=new BackdropRenderer();}
+    /** Font atlases that the menu, the fade from loading and the secondary screens use at this window size. */
+    static void prepareFonts(int w,int h){
+        double s=new NativeLayout("responsive").at(w,h).pixels.unit;UiTypography type=new UiTypography();
+        try{
+            for(double size:new double[]{66,22,11,23,19,17,34,108,14,27,37})type.prepare(true,size*s);
+            for(double size:new double[]{8,9,10,11,12})type.prepare(false,size*s);
+        }finally{type.close();}
+    }
     public void prepareBoot(){prepareMenu();}
     public static void rect(double x,double y,double w,double h,int rgb,double a){
         if(w<=0||h<=0||a<=0)return;
-        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glColor4d(((rgb>>16)&255)/255.0,((rgb>>8)&255)/255.0,(rgb&255)/255.0,Math.max(0,Math.min(1,a)));
-        GL11.glBegin(GL11.GL_QUADS);GL11.glVertex2d(x,y);GL11.glVertex2d(x+w,y);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x,y+h);GL11.glEnd();
+        Quads.plain();color(rgb,a);
+        GL11.glVertex2d(x,y);GL11.glVertex2d(x+w,y);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x,y+h);Quads.end();
     }
     public static void outline(double x,double y,double w,double h,int color,double alpha){
         rect(Math.round(x),Math.round(y),Math.ceil(w),1,color,alpha);rect(Math.round(x),Math.round(y+h-1),Math.ceil(w),1,color,alpha);
@@ -29,12 +37,12 @@ public final class NativeVisuals implements AutoCloseable {
     private static void ellipse(double x,double y,double rx,double ry,double angle,int rgb,double alpha){
         if(rx<=0||ry<=0||alpha<=0)return;
         int n=Math.max(4,Math.min(16,(int)Math.ceil(Math.max(rx,ry)*.8)+3));double c=Math.cos(angle),d=Math.sin(angle);
-        GL11.glDisable(GL11.GL_TEXTURE_2D);color(rgb,alpha);GL11.glBegin(GL11.GL_QUADS);
+        Quads.plain();color(rgb,alpha);
         for(int i=0;i<n;i++){
             GL11.glVertex2d(x,y);
             for(int k=0;k<3;k++){double t=(i*2+k)*Math.PI/n,ex=Math.cos(t)*rx,ey=Math.sin(t)*ry;GL11.glVertex2d(x+ex*c-ey*d,y+ex*d+ey*c);}
         }
-        GL11.glEnd();
+        Quads.end();
     }
     /** Flor dourada de cinco petalas (a do grampo e dos olhos da personagem), com halo opcional. */
     public static void blossom(double x,double y,double radius,int rgb,double alpha,double halo){
@@ -62,8 +70,8 @@ public final class NativeVisuals implements AutoCloseable {
         for(int i=0;i<flags;i++){
             double t=(i+.5)/flags,cx=x0+(x1-x0)*t,cy=Math.round(y+sag*4*t*(1-t))+1,slope=sag*4*(1-2*t)/(x1-x0)*half;
             double sway=animate?Math.sin(age*1.4+i*.9)*half*.22:0;
-            GL11.glDisable(GL11.GL_TEXTURE_2D);color(FLAGS[i%FLAGS.length],alpha*.95);GL11.glBegin(GL11.GL_QUADS);
-            GL11.glVertex2d(cx-half,cy-slope);GL11.glVertex2d(cx+half,cy+slope);GL11.glVertex2d(cx+sway,cy+drop);GL11.glVertex2d(cx+sway,cy+drop);GL11.glEnd();
+            Quads.plain();color(FLAGS[i%FLAGS.length],alpha*.95);
+            GL11.glVertex2d(cx-half,cy-slope);GL11.glVertex2d(cx+half,cy+slope);GL11.glVertex2d(cx+sway,cy+drop);GL11.glVertex2d(cx+sway,cy+drop);Quads.end();
         }
     }
     /** Petalas de buganvilia e confete dourado; deterministico (sem estado, sem threads), usa apenas a idade do quadro. */
@@ -93,6 +101,10 @@ public final class NativeVisuals implements AutoCloseable {
         double d=Math.max(1,Math.round(1.5*s));type.centered(value,x+d,y+d,size,limit,true,spacing,INK,.75*a);type.centered(value,x,y,size,limit,true,spacing,IVORY,.96*a);
     }
     public void menu(double age,double px,double py,double visibility,double[] highlights,boolean motion,boolean particles){
+        boolean batch=Quads.start();
+        try{drawMenu(age,px,py,visibility,highlights,motion,particles);}finally{if(batch)Quads.finish();}
+    }
+    private void drawMenu(double age,double px,double py,double visibility,double[] highlights,boolean motion,boolean particles){
         menuFrames++;double w=layout.width,h=layout.height,s=layout.pixels.unit,p=layout.sidebar,c=p/2;
         prepareMenu();backdrop.drawDepth(layout.width,layout.height,1,motion?px:0,motion?py:0,age,sceneAnimation,motion&&depthEnabled);
         if(motion&&particles)petals(p,w-p,h,34,s,age,1);
@@ -144,11 +156,15 @@ public final class NativeVisuals implements AutoCloseable {
         double small=9*s,arrow=Math.max(4,Math.round(bh*.26)),ax=Math.round(x+bw-12*s-arrow),ay=Math.round(y+(bh-arrow)/2);
         String hint="ENTRAR";double hw=type.width(hint,false,small,1.5*s);
         text(hint,ax-8*s-hw,y+(bh-small)/2-1,small,bw*.30,false,1.5*s,0xFFFFFF,(.78+.22*hot)*vis);
-        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glColor4d(1,1,1,(.85+.15*hot)*vis);GL11.glBegin(GL11.GL_LINES);
+        Quads.lines();GL11.glColor4d(1,1,1,(.85+.15*hot)*vis);
         GL11.glVertex2d(ax,ay+arrow);GL11.glVertex2d(ax+arrow,ay);GL11.glVertex2d(ax+arrow*.35,ay);GL11.glVertex2d(ax+arrow,ay);
         GL11.glVertex2d(ax+arrow,ay);GL11.glVertex2d(ax+arrow,ay+arrow*.65);GL11.glEnd();
     }
     public void startup(LoadState state,double elapsed,double alpha,boolean animate){
+        boolean batch=Quads.start();
+        try{drawStartup(state,elapsed,alpha,animate);}finally{if(batch)Quads.finish();}
+    }
+    private void drawStartup(LoadState state,double elapsed,double alpha,boolean animate){
         startupFrames++;double w=layout.width,h=layout.height,s=layout.pixels.unit,a=Math.max(0,Math.min(1,alpha));
         background(a,0,0);shade(0,0,w*.44,h,INK,.84*a,.68*a);shade(w*.44,0,w*.24,h,INK,.68*a,0);shadeV(0,h*.78,w,h*.22,INK,0,.62*a);
         outline(Math.round(w*.025),Math.round(h*.03),Math.round(w*.95),Math.round(h*.94),GOLD,.22*a);
@@ -183,6 +199,10 @@ public final class NativeVisuals implements AutoCloseable {
     }
     /** Fundo das telas de transicao (TransitionTheme); fica aqui para ser renderizavel fora do jogo. */
     public static void transition(BackdropRenderer backdrop,UiTypography text,int w,int h){
+        boolean batch=Quads.start();
+        try{drawTransition(backdrop,text,w,h);}finally{if(batch)Quads.finish();}
+    }
+    private static void drawTransition(BackdropRenderer backdrop,UiTypography text,int w,int h){
         backdrop.draw(w,h,1);rect(0,0,w,h,INK,.66);
         double scale=Math.max(.65,Math.min(2,Math.min(w/1366.0,h/768.0)));
         for(int i=0;i<3;i++)bunting(w*(.08+.28*i),w*(.36+.28*i),h*.045,24*scale,11,scale,0,false,.95);
@@ -194,21 +214,21 @@ public final class NativeVisuals implements AutoCloseable {
         text.centered("REDE AKASHIC",w*.5,h*.83,10*scale,w*.8,false,2*scale,MUTED,.85);
     }
     private static void shade(double x,double y,double w,double h,int colour,double left,double right){
-        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glShadeModel(GL11.GL_SMOOTH);
+        Quads.plain();
         double r=((colour>>16)&255)/255.0,g=((colour>>8)&255)/255.0,b=(colour&255)/255.0;
-        GL11.glBegin(GL11.GL_QUADS);GL11.glColor4d(r,g,b,left);GL11.glVertex2d(x,y);GL11.glVertex2d(x,y+h);
-        GL11.glColor4d(r,g,b,right);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);GL11.glEnd();
+        GL11.glColor4d(r,g,b,left);GL11.glVertex2d(x,y);GL11.glVertex2d(x,y+h);
+        GL11.glColor4d(r,g,b,right);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);Quads.end();
     }
     /** Sombra que parte do canto inferior esquerdo e some nos outros tres (sem borda visivel). */
     private static void shadeCorner(double x,double y,double w,double h,int colour,double alpha){
-        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glShadeModel(GL11.GL_SMOOTH);GL11.glBegin(GL11.GL_QUADS);
-        color(colour,alpha);GL11.glVertex2d(x,y+h);color(colour,0);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);GL11.glVertex2d(x,y);GL11.glEnd();
+        Quads.plain();
+        color(colour,alpha);GL11.glVertex2d(x,y+h);color(colour,0);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x+w,y);GL11.glVertex2d(x,y);Quads.end();
     }
     private static void shadeV(double x,double y,double w,double h,int colour,double top,double bottom){
-        GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glShadeModel(GL11.GL_SMOOTH);
+        Quads.plain();
         double r=((colour>>16)&255)/255.0,g=((colour>>8)&255)/255.0,b=(colour&255)/255.0;
-        GL11.glBegin(GL11.GL_QUADS);GL11.glColor4d(r,g,b,top);GL11.glVertex2d(x,y);GL11.glVertex2d(x+w,y);
-        GL11.glColor4d(r,g,b,bottom);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x,y+h);GL11.glEnd();
+        GL11.glColor4d(r,g,b,top);GL11.glVertex2d(x,y);GL11.glVertex2d(x+w,y);
+        GL11.glColor4d(r,g,b,bottom);GL11.glVertex2d(x+w,y+h);GL11.glVertex2d(x,y+h);Quads.end();
     }
     public void releaseBoot(){/* Text atlas reuse is intentional across the splash-to-menu fade. */}
     @Override public void close(){if(backdrop!=null){backdrop.close();backdrop=null;}type.close();}

@@ -6,6 +6,8 @@
   da lista de `drawScreen` para `drawContainerBackground`, e é essa a estrutura que o jogo tem. As duas precisam passar.
 Roda também tools/EarlyWindowTransformerProbe.java (ganchos na classe Minecraft) e confere que `Display.setIcon` só é
 chamado antes de a janela existir: com ela aberta, o lwjgl3ify trava no Windows (OI-25).
+Roda ainda tools/FrameRateTransformerProbe.java (limite de 30 FPS do menu no Angelica, com uma classe de mesma assinatura:
+o JAR do Angelica não faz parte das dependências da CI).
 Log em evidence/transformer-probe-ci.log (artifact da CI)."""
 import json, subprocess, sys
 from pathlib import Path
@@ -29,10 +31,11 @@ c = run(['javac', '--release', '8', '-nowarn', '-cp', sep.join(cp), '-d', str(ou
          str(R / 'tools/SecondaryTransformerProbe.java')])
 results = [run(['java', '-cp', sep.join([str(out)] + cp), 'SecondaryTransformerProbe', jar]) for jar in (srg, forge)] if c.returncode == 0 else []
 b = 'src/main/java/br/com/redeakashic/cinematic/bootstrap/'
-c2 = run(['javac', '--release', '8', '-nowarn', '-cp', sep.join(cp), '-d', str(out), str(R / b / 'EarlyWindowTransformer.java'),
-          str(R / 'tools/EarlyWindowTransformerProbe.java')])
+c2 = run(['javac', '--release', '8', '-nowarn', '-cp', sep.join(cp), '-d', str(out), *[str(R / b / (n + '.java')) for n in ('EarlyWindowTransformer', 'FrameRateTransformer', 'MenuFrameRate')],
+          str(R / 'tools/EarlyWindowTransformerProbe.java'), str(R / 'tools/FrameRateTransformerProbe.java')])
 if c2.returncode == 0:
     results += [run(['java', '-cp', sep.join([str(out)] + cp), 'EarlyWindowTransformerProbe', jar, kind]) for jar, kind in ((srg, 'vanilla'), (forge, 'forge'))]
+    results.append(run(['java', '-cp', sep.join([str(out)] + cp), 'FrameRateTransformerProbe']))
 icon_calls = [str(p.relative_to(R)) for p in sorted((R / 'src/main/java').rglob('*.java')) for _ in range(p.read_text(encoding='utf-8').count('Display.setIcon('))]
 log.append('DISPLAY_SETICON_CALLS=' + ', '.join(icon_calls))
 icon_ok = icon_calls == [b + 'WindowBranding.java']
@@ -40,5 +43,5 @@ text = '\n'.join(log)
 print(text)
 (R / 'evidence').mkdir(exist_ok=True)
 (R / 'evidence/transformer-probe-ci.log').write_text(text, encoding='utf-8')
-if forge_slot.returncode != 0 or c.returncode != 0 or c2.returncode != 0 or not icon_ok or len(results) != 4 or any(r.returncode != 0 for r in results):
+if forge_slot.returncode != 0 or c.returncode != 0 or c2.returncode != 0 or not icon_ok or len(results) != 5 or any(r.returncode != 0 for r in results):
     sys.exit(1)
