@@ -3,6 +3,11 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.14] — 2026-12-27 — *BGM NGZERO* (candidata)
+- **BGM do menu trocada** pela faixa enviada pelo dono (146,34 s, `99440d2d…`), convertida de MP3 para Ogg/Vorbis. O volume medido (-12,3 LUFS) é praticamente o da anterior (-12,5). O silêncio de 0,1 s de cada ponta saiu, para a repetição emendar melhor.
+- Nenhuma mudança de código: entrada, saída, repetição e controle de volume são os mesmos.
+- Status: arquivo lido inteiro pelo decodificador do jogo (JOrbis) PASSOU; **não tocou no jogo; aprovação sonora do dono pendente.**
+
 ## [0.7.0-alpha.13] — 2026-12-27 — *Janela NGZERO* (candidata)
 - Pedido do dono: a janela do jogo passa de "Minecraft 1.7.10" para **"NGZERO 26.?.?"** (texto literal), com ícone da **Hu Tao** em 9 tamanhos (16 a 256 px), feito da arte dele (`tools/build_window_icon.py`).
 - Aplicado logo depois que a janela é criada e conferido ao abrir o menu, caso outro mod troque o título. Se falhar, fica o original. `-Dakashic.cinematic.disabled=true` desliga.

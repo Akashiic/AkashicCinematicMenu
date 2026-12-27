@@ -1,0 +1,5 @@
+Decodificador do proprio jogo (CodecJOrbis 20101023), lido do inicio ao fim duas vezes, sem Minecraft nem saida de som.
+volta 1: PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian seconds=146.34 chunks=145 pico=24899 rms_dB=-14.304142570111614
+volta 2: PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian seconds=146.34 chunks=145 pico=24899 rms_dB=-14.304142570111614
+RESULT jorbis_decode failures=0
+RESULT vorbis_header_checks=70 failures=0; actual file plus malformed fixtures; not full decoder approval

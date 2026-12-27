@@ -51,6 +51,7 @@ Pendentes: paleta/enquadramento (N07), SFX cerimoniais, CTA carmesim, parallax (
 
 ### OI-07 — Música de terceiros (mantida)
 * A faixa é *Fluxxwave (Slowed + Reverb)*; o registro antigo do projeto pedia não baixar/ripar nem substituir. **Decisão do dono em 24/10/2026: a faixa fica** no repositório (`src/main/resources/assets/akashiccinematic/sounds/bgm/menu.ogg`, SHA-256 `6e91e747…`) e nos JARs oficiais ≥ 0.5.2, porque **outro contribuinte obteve a permissão**.
+* A faixa atual (0.7.0-alpha.14, `99440d2d…`) foi enviada pelo dono em 27/12/2026; autoria e licença não informadas.
 * Pendente (documentação, não bloqueia): registrar em `docs/` **quem** obteve a permissão, **de quem**, o **escopo** (redistribuição pública? licença?) e anexar a prova. Este repositório é público: se o escopo da permissão não cobrir redistribuição pública, o dono deve ajustar.
 * Observação histórica: durante a montagem deste repositório a faixa foi inicialmente excluída e os Releases foram publicados `-nobgm`; isso foi revertido por esta decisão.
 * Não verificado: JAR 0.5.2+ **sem** a faixa em runtime.

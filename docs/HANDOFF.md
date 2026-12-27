@@ -6,7 +6,7 @@
 
 **0.7.0-alpha.4** (SHA-256 `7dbf5177c4e26edea3c0d5caceafac6d4ec013eee6d543d2dbe80066d4c0fb4a`, 81 classes) está **compilada, reproduzível e testada em escopo dirigido no modpack completo (exit=0)**, mas a **aprovação visual/sonora do dono ainda está PENDENTE**, não há "liberação geral" e há um problema conhecido de coexistência com o Angelica (OI-01).
 
-> **Atualização 27/12/2026:** `src/` contém a **0.7.0-alpha.13** = alpha.12 (Edição de Verão animada em 7 camadas, Neon Genesis Zero; OI-23, OI-24) com o título "NGZERO 26.?.?" e o ícone da Hu Tao na janela do jogo.
+> **Atualização 27/12/2026:** `src/` contém a **0.7.0-alpha.14** = alpha.12 (Edição de Verão animada em 7 camadas, Neon Genesis Zero; OI-23, OI-24) com o título "NGZERO 26.?.?" e o ícone da Hu Tao na janela do jogo (alpha.13) e a BGM nova do dono (alpha.14).
 >
 > **Atualização 17/11/2026 (noite, 2):** a **0.7.0-alpha.10** = alpha.9 com o Jogar em `br2.xmxcloud.net:10542`.
 >
@@ -70,7 +70,8 @@ Observações:
 
 ## 5. A faixa de música (`menu.ogg`)
 
-* **Desde 17/11/2026 (N12 / 0.7.0-alpha.6)** o arquivo é a faixa nova fornecida pelo dono: Ogg/Vorbis, 44,1 kHz, estéreo, **225,79 s**, 4.463.690 B, SHA-256 `616bfa84978c3154b240a7ae9c0a2b9fc3ac17321ae032efccbd3f55b797e3a0`, copiada byte a byte (sem recodificar). O código não tem duração fixa: o loop vem do `repeat` do `ISound` + reentrada do `BgmPlayback`.
+* **Desde 27/12/2026 (0.7.0-alpha.14)** o arquivo é a BGM NGZERO enviada pelo dono: Ogg/Vorbis, 44,1 kHz, estéreo, **146,34 s**, 3.709.729 B, SHA-256 `99440d2d1190ae3b96806bd106a0d850060144da263650a80a43c32b3e8c8dd5`. Convertida do MP3 dele (`c1d8b5a6…`, 320 kbps, não incluído) com libvorbis q7, sem mudar o volume; só saiu o silêncio de 0,1 s de cada ponta, para a repetição emendar melhor.
+* **De 17/11/2026 (N12 / 0.7.0-alpha.6) até a 0.7.0-alpha.13** o arquivo era a faixa nova fornecida pelo dono: Ogg/Vorbis, 44,1 kHz, estéreo, **225,79 s**, 4.463.690 B, SHA-256 `616bfa84978c3154b240a7ae9c0a2b9fc3ac17321ae032efccbd3f55b797e3a0`, copiada byte a byte (sem recodificar). O código não tem duração fixa: o loop vem do `repeat` do `ISound` + reentrada do `BgmPlayback`.
 * Até a 0.7.0-alpha.4 o arquivo era `6e91e747a99148084b854012c48ce93974beb6275dc4add2951989beff0ae4a6` (161,88 s), byte a byte o embutido nos JARs 0.5.2-alpha.1, 0.6.0-alpha.3 e 0.7.0-alpha.4.
 * A faixa **anterior** (até a 0.7.0-alpha.4) é de terceiros (Fluxxwave, *Slowed + Reverb*); **por decisão do dono (24/10/2026) ela permanece no repositório e nos JARs oficiais**, pois a permissão de uso foi obtida por **outro contribuinte** do projeto. O documento/prova dessa permissão **não está neste repositório** e o assistente que montou o repositório não pôde verificá-lo. Origem: `BGM.mp3` fornecido pelo dono (`1e7a442d…`, não incluído) convertido para Ogg.
 * **Não remova nem troque a faixa sem o dono.** Os tags anteriores a esse commit (v0.5.2-alpha.1 e v0.6.0-alpha.3) *não* têm o arquivo na árvore (o repositório foi montado antes da decisão); o JAR do Release de cada um o contém.

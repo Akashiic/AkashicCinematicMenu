@@ -1,0 +1,40 @@
+{
+  "checkpoint": "ACM-ALPHA14-BGM-2026-12-27",
+  "version": "0.7.0-alpha.14",
+  "parent": {
+    "version": "0.7.0-alpha.13"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__CI_PENDING__NOT_RUN_IN_GAME",
+  "requested_by": "dono, 27/12/2026",
+  "bgm": {
+    "sha256": "99440d2d1190ae3b96806bd106a0d850060144da263650a80a43c32b3e8c8dd5",
+    "bytes": 3709729,
+    "duration_s": 146.34,
+    "source_mp3_sha256": "c1d8b5a6de31cef07e7386a1bb5e701a927f110a534c12dfddb911e2f40593cf"
+  },
+  "gates": [
+    {
+      "gate": "cabecalho Vorbis e decodificacao completa no JOrbis do jogo",
+      "result": "PASSOU",
+      "evidence": "evidence/bgm-ngzero/jorbis-decode.log"
+    },
+    {
+      "gate": "demais suites (codigo igual ao da alpha.13)",
+      "result": "PASSOU",
+      "evidence": "evidence/janela-ngzero/test-suites.log"
+    },
+    {
+      "gate": "compilacao completa / sonda do transformer",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "runtime no modpack isolado",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "aprovacao sonora do dono",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+}
