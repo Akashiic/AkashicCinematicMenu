@@ -6,7 +6,9 @@
 
 **0.7.0-alpha.4** (SHA-256 `7dbf5177c4e26edea3c0d5caceafac6d4ec013eee6d543d2dbe80066d4c0fb4a`, 81 classes) está **compilada, reproduzível e testada em escopo dirigido no modpack completo (exit=0)**, mas a **aprovação visual/sonora do dono ainda está PENDENTE**, não há "liberação geral" e há um problema conhecido de coexistência com o Angelica (OI-01).
 
-> **Atualização 27/12/2026 (desempenho):** `src/` contém a **0.7.0-alpha.17** = alpha.16 com o menu carregado ainda no loading, sem o limite de 30 FPS e com menos chamadas de desenho (OI-26).
+> **Atualização 28/12/2026 (correção):** `src/` contém a **0.7.0-alpha.18** = alpha.17 com as letras da tela de conexão legíveis sem o Angelica (OI-27).
+>
+> **27/12/2026 (desempenho):** a **0.7.0-alpha.17** = alpha.16 com o menu carregado ainda no loading, sem o limite de 30 FPS e com menos chamadas de desenho (OI-26).
 >
 > **27/12/2026 (correção):** a **0.7.0-alpha.16** = alpha.15 sem a tela preta ao abrir (OI-25). **Não use alpha.13, 14 e 15 com o lwjgl3ify no Windows.**
 >

@@ -69,7 +69,9 @@ public final class ConnectionScreenTheme {
         ServerData data=mc.func_147104_D();String ip=data==null?null:data.field_78845_b;
         return ip==null||ip.trim().isEmpty()?null:ip.trim();
     }
+    /** RawScope and NativeVisuals.rect leave GL_TEXTURE_2D off; Angelica's font turns it on, Minecraft's own does not (OI-27). */
     private static void centered(Minecraft mc,String text,int x,int y,int color){
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
         mc.field_71466_p.func_78276_b(text,x-mc.field_71466_p.func_78256_a(text)/2,y,color);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public void onOpen(GuiOpenEvent event){if(!target(event.gui))dispose();}

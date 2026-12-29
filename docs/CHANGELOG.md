@@ -3,6 +3,13 @@
 Reconstruído a partir dos pareceres, `CHECKPOINT_*.json` e JARs do acervo (ver `PROVENANCE.md`). Datas/horas = *mtime* do JAR final (America/Sao_Paulo). "Status" segue o `QUALITY_CONTRACT`: **compilado/testado ≠ aprovado pelo usuário**.
 Detalhes e evidências por versão: `CRONOLOGIA.md` §2–3. Hashes: `LINEAGE.md`.
 
+## [0.7.0-alpha.18] — 2026-12-28 — *Letras na tela de conexão* (candidata)
+- **Corrige as letras em blocos sólidos** nas telas "Conectando" e "Conexão perdida" quando o jogo roda sem a fonte do Angelica, como no modo compatibilidade do launcher (relato do dono, OI-27). O motivo da queda ficava ilegível.
+- Uma linha em `ConnectionScreenTheme`: a textura é religada antes de cada texto. Nada mais muda na imagem.
+- Sonda nova: `tools/run_connection_text_probe.py` desenha a tela real com a fonte original do Minecraft; a alpha.17 falha nela e a alpha.18 passa (`evidence/texto-em-blocos/`).
+- JAR (CI): 19.893.131 bytes, SHA-256 `8be930592feb13adc8a1bcc13423993ed00dc7259feff2507bf6aa0d241557f2`.
+- Status: núcleo PASSOU; sonda no Linux PASSOU; **jogo (Windows, com e sem Angelica) NÃO EXECUTADO.** Não corrige a queda de conexão em si.
+
 ## [0.7.0-alpha.17] — 2026-12-27 — *Menu fluido* (candidata)
 - Pedido do dono: corrigir a queda de FPS na passagem do loading para o menu e melhorar o desempenho do menu (OI-26).
 - **Travada na passagem:** as imagens do menu eram lidas no primeiro quadro. Agora são carregadas no fim do loading, como etapa real ("Menu principal"), e ficam guardadas entre as telas; ao entrar em um mundo são liberadas.
