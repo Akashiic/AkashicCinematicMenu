@@ -248,6 +248,11 @@ Fato sobre a música: o usuário forneceu `BGM.mp3` (SHA-256 `1e7a442d…`, 6.47
 * O dono relata queda de FPS na passagem do loading para o menu e pede para melhorar o desempenho. [DOC]
 * Três causas: imagens lidas no primeiro quadro, limite de 30 FPS do Minecraft e do Angelica fora de um mundo, e uma chamada de desenho por letra. As três foram tratadas (OI-26), sem mudar a imagem. FPS no computador do dono não medido. [DOC]
 
+### Fase 24 — 0.7.0-alpha.18: letras na tela de conexão (28/12/2026)
+
+* O dono envia um print da tela "Conexão perdida" com as letras em blocos. [DOC]
+* A tela escrevia com a textura desligada, o que só dá certo com a fonte do Angelica. Reproduzido e corrigido fora do jogo, com a fonte original do Minecraft (OI-27). [LOG]
+
 ---
 
 ## 3. Placar de evidência por versão (o que cada parecer *afirmou* ter executado)

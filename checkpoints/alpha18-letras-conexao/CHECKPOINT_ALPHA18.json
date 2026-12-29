@@ -1,0 +1,34 @@
+{
+  "checkpoint": "ACM-ALPHA18-LETRAS-CONEXAO-2026-12-28",
+  "version": "0.7.0-alpha.18",
+  "parent": {
+    "version": "0.7.0-alpha.17",
+    "jar_sha256": "331120e1aae07e7d523547cf2dda789bc925f08ee1957029b5fadc39b1182698"
+  },
+  "status": "IMPLEMENTED__CORE_TESTED__PROBE_TESTED__NOT_RUN_IN_GAME",
+  "requested_by": "dono, 28/12/2026 (relato: letras em blocos na tela de conexao)",
+  "gates": [
+    {
+      "gate": "nucleo (tools/repo/run_core_gates.py)",
+      "result": "PASSOU"
+    },
+    {
+      "gate": "tela real com a fonte original do Minecraft, sem Angelica: alpha.17 falha, alpha.18 passa",
+      "result": "PASSOU",
+      "evidence": "evidence/texto-em-blocos/sonda.log"
+    },
+    {
+      "gate": "compilacao completa (local, deps reais)",
+      "result": "PASSOU"
+    },
+    {
+      "gate": "jogo no modpack (Windows, com e sem Angelica)",
+      "result": "NAO EXECUTADO"
+    },
+    {
+      "gate": "confirmacao do dono",
+      "result": "PENDENTE"
+    }
+  ],
+  "reviewer": "autorrevisao do agente (nao e auditoria independente)"
+}

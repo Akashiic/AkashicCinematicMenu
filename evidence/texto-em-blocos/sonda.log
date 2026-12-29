@@ -1,0 +1,9 @@
+Sonda tools/run_connection_text_probe.py: tela real do mod + FontRenderer original do Minecraft 1.7.10, SEM Angelica (Linux, Xvfb, Mesa llvmpipe, Java 8, LWJGL 2.9.4).
+
+[alpha.17, JAR do TEOF-8.1, SHA-256 331120e1aae07e7d523547cf2dda789bc925f08ee1957029b5fadc39b1182698]
+REASON_LINE lit=76% letters=false
+RESULT FALHOU
+
+[alpha.18, compilacao local com tools/build_native.py]
+REASON_LINE lit=25% letters=true
+RESULT PASSOU

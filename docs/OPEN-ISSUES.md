@@ -123,3 +123,11 @@ O dono escreveu "Funcionou essa versão" depois de baixar o JAR **0.7.0-alpha.7*
 * **Correção:** `MenuAssets`/`MenuPreload` (carga no `FMLLoadCompleteEvent`), `NativeTexture.of` (reaproveita), `Quads` (agrupa) e `MenuFrameRate` (limite).
 * **Limites:** outros mods ainda podem pesar nos primeiros segundos. A sonda da CI usa uma classe com a assinatura do Angelica; a classe real foi conferida só localmente.
 * **Fechar quando:** o dono confirmar no pack. O log deve trazer `Menu preloaded during loading in … ms` e `Menu frame limit hook installed in Angelica`.
+
+### OI-27 — Letras em blocos na tela de conexão (corrigida na alpha.18, falta confirmar no pack)
+* **Relato do dono (28/12/2026):** print da tela "Conexão perdida" com todas as letras como blocos sólidos.
+* **[DOC]** `RawScope` e `NativeVisuals.rect` deixam `GL_TEXTURE_2D` desligado, e o texto era desenhado em seguida. A `FontRenderer` original do 1.7.10 não liga a textura; a do Angelica 2.2.57 liga. Por isso o defeito só aparece sem a fonte do Angelica.
+* **[LOG]** Reproduzido com o JAR da alpha.17 e a fonte original; corrigido na alpha.18: `evidence/texto-em-blocos/`.
+* **[INF]** O jogo do print estava sem o Angelica (modo compatibilidade do launcher). Falta o log para confirmar.
+* **[INF]** As larguras dos blocos do print correspondem a `Internal Exception: java.net.SocketException: Connection reset`. A queda é outro problema, fora deste mod.
+* **Fechar quando:** o dono confirmar o texto legível no pack, com e sem o Angelica.
